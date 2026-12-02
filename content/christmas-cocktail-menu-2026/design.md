@@ -10,3 +10,5 @@
 - v4 (2026-12-02): Khôi gửi lại bản intern làm mẫu chữ S. Mỗi vòng giờ ôm nửa dưới ly như mẫu: từ giữa thân ly (phía sau) vòng ra mép ngoài rồi luồn dưới đáy, nối sang ly kế bằng đường cong mềm.
 - v5 (2026-12-02): Khôi: vẫn méo. Vẽ lại bằng 1 mẫu vòng Bezier duy nhất (lật trái/phải cho 4 ly, cùng kích thước), các đoạn nối khớp tiếp tuyến (G1) nên không còn gãy nhịp. Đã soi ảnh phóng to.
 - v6 (2026-12-02): Khôi: phần trên vẫn méo (đường vào ly Elsa đứt nhịp). Sửa: đường đi xuyên sau ly và hiện ra ở mép đối diện đúng hướng (điểm E), vòng chữ C cao và tròn từ gần miệng ly xuống dưới đáy; mọi chỗ nối G1. Dời ly vào giữa thêm 2-4mm.
+- v7 (2026-12-02): Khôi: đoạn cần thẳng lại bị méo. Đoạn nối giữa các ly giờ là đường thẳng thật (xuyên thẳng sau ly, hiện ra mép bên kia), chỉ uốn cong ở vòng chữ C quanh mỗi ly; nối khớp tiếp tuyến.
+- Thành phần chính xác (Khôi 2026-12-02): Santa Claus: St Rémy Brandy, Hibiscus Syrup, Soligo. The Grinch: Midori, Cointreau, Vodka, Pineapple. Jack Frost: Chocolate Chip, Rémy Martin Cognac, Peach Liqueur, White Crème de Cacao, Milk. Elsa Frozen: Tequila, Cherry Brandy Liqueur, Blue Curaçao Liqueur, Pear.
