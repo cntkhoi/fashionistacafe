@@ -30,10 +30,10 @@ svg{position:absolute;left:0;top:0;width:148mm;height:210mm;overflow:visible}
 <svg class="noise" viewBox="0 0 148 210"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><rect x="-5" y="-5" width="158" height="220" filter="url(#n)" opacity=".5"/></svg>
 <div class="frame"></div>
 <svg id="back" viewBox="0 0 148 210"></svg>
-<img class="g" src="elsa.png"      style="left:43mm;top:54mm;height:35mm">
-<img class="g" src="santa.png"     style="left:84.3mm;top:76mm;height:53mm">
-<img class="g" src="grinch.png"    style="left:47.5mm;top:106mm;height:49mm">
-<img class="g" src="jackfrost.png" style="left:82mm;top:140mm;height:47mm">
+<img class="g" src="elsa.png"      style="left:47mm;top:54mm;height:35mm">
+<img class="g" src="santa.png"     style="left:82.3mm;top:76mm;height:53mm">
+<img class="g" src="grinch.png"    style="left:51.5mm;top:106mm;height:49mm">
+<img class="g" src="jackfrost.png" style="left:80mm;top:140mm;height:47mm">
 <svg id="front" viewBox="0 0 148 210"></svg>
 <img class="logo" src="logo_gold.png">
 <div class="title">Christmas Cocktails</div>
@@ -48,28 +48,25 @@ svg{position:absolute;left:0;top:0;width:148mm;height:210mm;overflow:visible}
 <div class="foot">All prices are quoted in 1,000 VNĐ and excluded 8% VAT &amp; 5% service charge</div>
 </div>
 <script>
-// S-line: one loop module (cubic Bezier), mirrored for right glasses; G1-continuous joins.
-const G=[[56,89.8,-1],[92,129.6,1],[56,155.8,-1],[92.1,187.6,1]]; // cx, foot y, outer side (-1 left, +1 right)
-const H=20, L=21, f=v=>v.toFixed(2);
-const nrm=v=>{const l=Math.hypot(...v);return[v[0]/l,v[1]/l]};
-const DIN=nrm([0.93,0.37]), DOUT=nrm([0.97,0.24]);
-const mods=G.map(([cx,fy,o])=>({B:[cx-o*2,fy-H],F:[cx,fy+1.2],din:[o*DIN[0],DIN[1]],dout:[-o*DOUT[0],DOUT[1]]}));
-const S0=[104,58], S1=[48,197];
-const add=(p,v,k)=>[p[0]+v[0]*k,p[1]+v[1]*k];
-const C=(p0,c1,c2,p3)=>` C${f(c1[0])},${f(c1[1])} ${f(c2[0])},${f(c2[1])} ${f(p3[0])},${f(p3[1])}`;
-const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
-let d=`M${S0[0]},${S0[1]}`;
-let prev=S0, pdir=mods[0].din;
-mods.forEach(m=>{const k=dist(prev,m.B)/3;
-  d+=C(prev,add(prev,pdir,k),add(m.B,m.din,-k),m.B);
-  d+=C(m.B,add(m.B,m.din,L),add(m.F,m.dout,-L),m.F);
-  prev=m.F;pdir=m.dout;});
-{const k=dist(prev,S1)/3;d+=C(prev,add(prev,pdir,k),add(S1,pdir,-k),S1);}
+// S-line: the line passes behind each glass and emerges on the outer edge (E), swings out in a C and runs under the foot (F).
+// Every join is G1 (shared tangent), so the hidden part behind the glass reads as one continuous stroke.
+const f=v=>v.toFixed(2), nrm=v=>{const l=Math.hypot(...v);return[v[0]/l,v[1]/l]};
+// cx, foot y, outer side, emerge y, glass half-width at emerge height
+const G=[[60,89.8,-1,66,10.6],[90,129.6,1,104,1.6],[60,155.8,-1,136,8.6],[90.2,187.6,1,167,2.2]];
+const TE=nrm([0.95,0.34]), DO=nrm([0.97,0.22]);
+const mods=G.map(([cx,fy,o,ye,hw])=>({E:[cx+o*hw,ye],F:[cx,fy+1.2],te:[o*TE[0],TE[1]],dout:[-o*DO[0],DO[1]]}));
+const S0=[106,57], S1=[44,193.5];
+const add=(p,v,k)=>[p[0]+v[0]*k,p[1]+v[1]*k], dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const C=(c1,c2,p3)=>` C${f(c1[0])},${f(c1[1])} ${f(c2[0])},${f(c2[1])} ${f(p3[0])},${f(p3[1])}`;
+let d=`M${S0[0]},${S0[1]}`, prev=S0, pdir=mods[0].te;
+mods.forEach(m=>{let k=dist(prev,m.E)/3; d+=C(add(prev,pdir,k),add(m.E,m.te,-k),m.E);
+  const Lc=0.62*(m.F[1]-m.E[1]); d+=C(add(m.E,m.te,Lc),add(m.F,m.dout,-Lc),m.F); prev=m.F; pdir=m.dout;});
+{const k=dist(prev,S1)/3; d+=C(add(prev,pdir,k),add(S1,pdir,-k),S1);}
 const grad=`<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a3c"/><stop offset=".5" stop-color="#e2c48a"/><stop offset="1" stop-color="#9b7944"/></linearGradient>
 <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".6"/></filter></defs>`;
 const line=`<path d="${d}" fill="none" stroke="#e2c48a" stroke-opacity=".35" stroke-width=".9" filter="url(#glow)"/><path d="${d}" fill="none" stroke="url(#gl)" stroke-width=".32" stroke-linecap="round"/>`;
 // front clip: segments crossing in front of each glass base
 const clips=[[24,82,30,10],[98,124,22,12],[30,152,22,11],[98,182,28,10]];
 const star=(x,y,s)=>`<path transform="translate(${x},${y}) scale(${s})" d="M0,-1 C.08,-.2 .2,-.08 1,0 C.2,.08 .08,.2 0,1 C-.08,.2 -.2,.08 -1,0 C-.2,-.08 -.08,-.2 0,-1Z" fill="#f2dcaa"/><circle cx="${x}" cy="${y}" r="${s*.5}" fill="#f2dcaa" opacity=".25" filter="url(#glow)"/>`;
-document.getElementById('back').innerHTML=grad+line+star(104,58,1.8)+star(50,196,1.7);
+document.getElementById('back').innerHTML=grad+line+star(106,57,1.8)+star(44,193.5,1.7);
 </script></body></html>
