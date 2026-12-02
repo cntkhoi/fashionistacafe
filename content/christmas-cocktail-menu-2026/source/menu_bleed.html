@@ -50,16 +50,16 @@ svg{position:absolute;left:0;top:0;width:148mm;height:210mm;overflow:visible}
 <script>
 // S-line: perspective ring around each glass foot (back half hidden behind glass, front half under the foot),
 // rings joined by smooth horizontal-tangent curves.
-const G=[[56,89.8,14,0],[92,129.6,11,1],[56,155.8,12,0],[92.1,187.6,13,1]]; // cx, foot y, rx, side(0=left glass,1=right)
+const G=[[56,89.8,13,0,70],[92,129.6,11.5,1,104],[56,155.8,12.5,0,134],[92.1,187.6,13.5,1,166]]; // cx, foot y, rx, side(0=left glass,1=right)
 const RY=3.6, GAP=1.0;
 const f=v=>v.toFixed(2);
-let pts=G.map(([cx,fy,rx,sd])=>{const Ey=fy+GAP-RY;return{cx,rx,sd,Ey,B:[cx,Ey-RY],F:[cx,fy+GAP],O:[sd?cx+rx:cx-rx,Ey]}});
-const S0=[100,62], S1=[54,195];
+let pts=G.map(([cx,fy,rx,sd,by])=>{const ry=(fy+GAP-by)/2,Ey=by+ry;return{cx,rx,ry,sd,Ey,B:[cx,by],F:[cx,fy+GAP],O:[sd?cx+rx:cx-rx,Ey]}});
+const S0=[104,58], S1=[50,196];
 let d=`M${S0[0]},${S0[1]}`;
 const curve=(p,q,dir)=>{const k=Math.abs(q[0]-p[0])*0.55;return ` C${f(p[0]+k*dir)},${f(p[1])} ${f(q[0]-k*dir)},${f(q[1])} ${f(q[0])},${f(q[1])}`};
 d+=curve(S0,pts[0].B,-1);
 pts.forEach((p,i)=>{const sw=p.sd?1:0;
-  d+=` A${p.rx},${RY} 0 0 ${sw} ${f(p.O[0])},${f(p.O[1])} A${p.rx},${RY} 0 0 ${sw} ${f(p.F[0])},${f(p.F[1])}`;
+  d+=` A${p.rx},${f(p.ry)} 0 0 ${sw} ${f(p.O[0])},${f(p.O[1])} A${p.rx},${f(p.ry)} 0 0 ${sw} ${f(p.F[0])},${f(p.F[1])}`;
   const dir=p.sd?-1:1;
   if(i<pts.length-1) d+=curve(p.F,pts[i+1].B,dir); else d+=curve(p.F,S1,dir);
 });
@@ -69,5 +69,5 @@ const line=`<path d="${d}" fill="none" stroke="#e2c48a" stroke-opacity=".35" str
 // front clip: segments crossing in front of each glass base
 const clips=[[24,82,30,10],[98,124,22,12],[30,152,22,11],[98,182,28,10]];
 const star=(x,y,s)=>`<path transform="translate(${x},${y}) scale(${s})" d="M0,-1 C.08,-.2 .2,-.08 1,0 C.2,.08 .08,.2 0,1 C-.08,.2 -.2,.08 -1,0 C-.2,-.08 -.08,-.2 0,-1Z" fill="#f2dcaa"/><circle cx="${x}" cy="${y}" r="${s*.5}" fill="#f2dcaa" opacity=".25" filter="url(#glow)"/>`;
-document.getElementById('back').innerHTML=grad+line+star(100,62,1.7)+star(54,195,1.6);
+document.getElementById('back').innerHTML=grad+line+star(104,58,1.8)+star(50,196,1.7);
 </script></body></html>
