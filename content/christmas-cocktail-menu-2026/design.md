@@ -8,3 +8,4 @@
 - v2 (2026-12-02): Khôi: đường S phải luồn ngay dưới đáy ly, không vung rộng 2 bên. Ly dời vào giữa (zigzag hẹp), tên ly ra mép ngoài, đường chạy sát dưới chân từng ly, quay đầu nhẹ ngay sau chân ly.
 - v3 (2026-12-02): Khôi: đường méo, phải tròn trịa như chữ S và luồn dưới đáy ly. Vẽ lại bằng hình học: mỗi ly có một vòng elip phối cảnh quanh chân (nửa sau khuất sau ly, nửa trước chạy dưới đáy), nối các vòng bằng đường cong mềm tiếp tuyến ngang.
 - v4 (2026-12-02): Khôi gửi lại bản intern làm mẫu chữ S. Mỗi vòng giờ ôm nửa dưới ly như mẫu: từ giữa thân ly (phía sau) vòng ra mép ngoài rồi luồn dưới đáy, nối sang ly kế bằng đường cong mềm.
+- v5 (2026-12-02): Khôi: vẫn méo. Vẽ lại bằng 1 mẫu vòng Bezier duy nhất (lật trái/phải cho 4 ly, cùng kích thước), các đoạn nối khớp tiếp tuyến (G1) nên không còn gãy nhịp. Đã soi ảnh phóng to.
