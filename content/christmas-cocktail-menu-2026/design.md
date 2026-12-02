@@ -5,3 +5,4 @@
 - Thành phần lấy từ menu Signature Cocktail (design/signature-cocktail-menu/menu_text.html).
 - v1: nền navy đậm, đường vàng chữ S uốn quanh chân ly (đi trước chân ly, sau thân ly), sao 4 cánh, EB Garamond + Pinyon Script, logo vàng. Ảnh ly cắt nền bằng rembg (isnet) từ ảnh gốc posts/food-retouch-prompts/drinks/.
 - Xuất: PNG 300dpi, PDF A5, PDF tràn lề 3mm (fonts nhúng CID). Render: `node source/final.js` trong thư mục source.
+- v2 (2026-12-02): Khôi: đường S phải luồn ngay dưới đáy ly, không vung rộng 2 bên. Ly dời vào giữa (zigzag hẹp), tên ly ra mép ngoài, đường chạy sát dưới chân từng ly, quay đầu nhẹ ngay sau chân ly.
