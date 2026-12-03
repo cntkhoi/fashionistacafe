@@ -40,3 +40,4 @@
 
 ## One-page option (2026-12-03)
 - All 6 drinks on one A5 side for comparison: 3x2 grid (row 1 Elsa, Santa, Grinch; row 2 Jack Frost, The Present, Gingy), name + ingredients centred under each, small gold MOCKTAIL tag on the 2 mocktails. Title Christmas Cocktails & Mocktails, 250 BOGO. Glow + flat burgundy, with/without ingredients, in onepage/.
+- Mocktail ingredients revised by Khoi: The Present = Cranberry, Passion Fruit, Orange Cinnamon Syrup, Milk; Gingy = Pear Juice, Apple Juice, Cinnamon Syrup. Applied to back + onepage.
