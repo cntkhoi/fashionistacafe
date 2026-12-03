@@ -36,3 +36,4 @@
 
 ## Back side (2026-12-03)
 - 2 mocktails: The Present (pink highball), Gingy (amber rocks). Side by side on one baseline, names + ingredients centred below. Header Christmas Mocktails / Buy one, receive one / 250 (price confirmed by Khoi: 250, BOGO). Variants burgundyglow + burgundy flat, with/without ingredients, in back/. Spelling fixed: Almond, Cinnamon; "1 vỏ tinh dầu cam" -> Orange Zest.
+- Back v2: Khoi said centred side-by-side was too different from the front. Now zigzag like the front (glass sizes matched to front: highball 66mm, rocks 44mm), The Present upper-left with text left, Gingy lower-right with text right, no line.
