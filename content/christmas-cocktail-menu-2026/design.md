@@ -47,3 +47,4 @@
 - Old design reverted to separate prices: cocktail front 250++, mocktail back 220++. One-page (new design) keeps the combined line.
 - Prices written in full: 250.000++ VND / 220.000++ VND (Khoi). Footer changed to "All prices are excluded 8% VAT & 5% service charge" (dropped "quoted in 1,000 VND", now contradictory). Applied to old design, one-page too.
 - Footer restored to "All prices are quoted in 1,000 VND and excluded..." at Khoi request (keep until he says to drop it). Prices stay 250.000++ VND / 220.000++ VND.
+- Canva layered PDFs (canva/): no blend modes, layers = background | gold S-line PNG 600dpi (full, unmasked) | each glass as its own RGBA PNG 600dpi (bg baked into transparent glass) | frame | logo | live EB Garamond text. Uploaded to Khoi Canva uploads (fileIds oAHcs7n19Eo old, oAHcs-hu_1A new); Canva API cannot turn an uploaded file into a design, Khoi opens it from Uploads.
