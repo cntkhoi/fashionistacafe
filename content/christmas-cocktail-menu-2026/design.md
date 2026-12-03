@@ -33,3 +33,6 @@
 ## v12 (2026-12-03)
 - S-line = Khoi own path drawn in Affinity (source/khoi-line.svg, viewBox 1119x1588 scaled to mm), with gold gradient + glow + stars added, passing under the glasses via the mask. All 6 variants. Editable line with effects: s-line_khoi_glow.svg.
 - New variant _burgundyglow: first dark burgundy with centre glow (source/bgU_v1dark.png) + Khoi line. Flat _burgundy (#3e0c16) kept.
+
+## Back side (2026-12-03)
+- 2 mocktails: The Present (pink highball), Gingy (amber rocks). Side by side on one baseline, names + ingredients centred below. Header Christmas Mocktails / Buy one, receive one / 250 (price ASSUMED same as cocktails, awaiting Khoi). Variants burgundyglow + burgundy flat, with/without ingredients, in back/. Spelling fixed: Almond, Cinnamon; "1 vỏ tinh dầu cam" -> Orange Zest.
