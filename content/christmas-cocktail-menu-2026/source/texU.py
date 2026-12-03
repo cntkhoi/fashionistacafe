@@ -10,8 +10,8 @@ def fbm(oct=5,base=6):
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 r=np.sqrt(((xx-W*.5)/W)**2+((yy-H*.45)/H*1.15)**2)
 glow=np.clip(1-r/0.66,0,1)**1.5
-edge=np.array([34,6,12],np.float32)   # deep burgundy edge
-cen=np.array([104,22,36],np.float32)  # burgundy centre (#681624)
+edge=np.array([74,16,28],np.float32)   # deep burgundy edge
+cen=np.array([152,38,56],np.float32)  # burgundy centre (#681624)
 img=edge+(cen-edge)*glow[...,None]
 n=(fbm()-.5)*10+rng.normal(0,3.0,(H,W))
 img+=n[...,None]*np.array([1,.35,.45])
