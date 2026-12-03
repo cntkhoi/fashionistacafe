@@ -43,3 +43,4 @@
 - Mocktail ingredients revised by Khoi: The Present = Cranberry, Passion Fruit, Orange Cinnamon Syrup, Milk; Gingy = Pear Juice, Apple Juice, Cinnamon Syrup. Applied to back + onepage.
 - 2-sided PDFs in 2-sided/: old-design = S-line front + zigzag mocktail back; new-design = 6-drink one-page front + back with only the full FC logo in gold, 37mm wide (25% of page), centred. All on burgundy with centre glow.
 - Prices (Khoi 2026-12-03): cocktails 250++, mocktails 220++. Front shows 250++, mocktail back 220++, one-page shows COCKTAILS 250++ / MOCKTAILS 220++. All variants + 2-sided PDFs re-exported.
+- Price line now identical on every side: COCKTAILS 250++   MOCKTAILS 220++ (Khoi).
