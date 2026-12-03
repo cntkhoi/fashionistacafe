@@ -27,3 +27,4 @@
 - S-line rebuilt from clean geometry: 4 equal circular loops (r 9.6 mm) joined by perfectly straight tangent runs (source/sclean2.py), replacing the hand-traced spline that kinked around The Grinch. Stars snapped onto the new line.
 - Burgundy background brightened (edge [74,16,28], centre [152,38,56]; was [34,6,12]/[104,22,36]), same grain + glow.
 - Burgundy now FLAT (no centre glow) #641624 [100,22,36] + fine grain, between the dark and bright tries (Khôi: bright too bright, try without glow). Bright-glow PNG kept in older/.
+- Burgundy flat darkened a touch: #56121f [86,18,31].
