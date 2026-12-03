@@ -45,3 +45,4 @@
 - Prices (Khoi 2026-12-03): cocktails 250++, mocktails 220++. Front shows 250++, mocktail back 220++, one-page shows COCKTAILS 250++ / MOCKTAILS 220++. All variants + 2-sided PDFs re-exported.
 - Price line now identical on every side: COCKTAILS 250++   MOCKTAILS 220++ (Khoi).
 - Old design reverted to separate prices: cocktail front 250++, mocktail back 220++. One-page (new design) keeps the combined line.
+- Prices written in full: 250.000++ VND / 220.000++ VND (Khoi). Footer changed to "All prices are excluded 8% VAT & 5% service charge" (dropped "quoted in 1,000 VND", now contradictory). Applied to old design, one-page too.
