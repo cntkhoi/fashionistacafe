@@ -17,3 +17,4 @@
 - Option chỉ tên món (Khôi 2026-12-02): files *_names* (không thành phần, tên 16pt).
 - Option nền đỏ Giáng sinh (Khôi 2026-12-02): đỏ rượu nhung + bông tuyết tone-on-tone + ánh kim (source/bgR.png, texR.py). Ly: lớp screen cho phần kính + lớp thường c_*.png cho phần nước để giữ màu thật. Files *_red* (có thành phần) và *_names_red* (chỉ tên).
 - Option nền burgundy (Khôi 2026-12-03): bỏ decor, burgundy #681624 ở giữa tối dần ra mép + hạt mịn (source/bgU.png, texU.py). Files *_burgundy* và *_names_burgundy*.
+- 2026-12-03: thay ảnh Santa Claus bằng bản chỉnh mới của Khôi (retouched-final/santa-claus_top_v2.png) trong mọi bản (đen, đỏ, burgundy; có/không thành phần).
