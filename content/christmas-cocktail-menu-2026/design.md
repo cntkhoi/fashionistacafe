@@ -22,3 +22,6 @@
 ## v10 (2026-12-03)
 - Removed tagline "One for you, one to share" (duplicated the offer). Header now: "Buy one, receive one" then "250" on its own line. Applied to all 6 variants.
 - PDF fix: Apple Preview/iOS rendered the screen-blended photo layer with different colours (dull brown centre). PDFs are now exported by source/flatpdf.js: background, glasses and S-line flattened into one 300 dpi image, text stays vector, no blend modes. PDF now matches PNG on every viewer.
+
+## v11 (2026-12-03)
+- S-line rebuilt from clean geometry: 4 equal circular loops (r 9.6 mm) joined by perfectly straight tangent runs (source/sclean2.py), replacing the hand-traced spline that kinked around The Grinch. Stars snapped onto the new line.
