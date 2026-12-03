@@ -29,3 +29,6 @@
 - Burgundy now FLAT (no centre glow) #641624 [100,22,36] + fine grain, between the dark and bright tries (Khôi: bright too bright, try without glow). Bright-glow PNG kept in older/.
 - Burgundy flat darkened a touch: #56121f [86,18,31].
 - Khôi picked darkness level 2 of 3: flat burgundy #3e0c16 [62,12,22] + fine grain, no glow. (Compare sheet: burgundy-darkness-compare.jpg)
+
+## v12 (2026-12-03)
+- S-line = Khoi own path drawn in Affinity (source/khoi-line.svg, viewBox 1119x1588 scaled to mm), with gold gradient + glow + stars added, passing under the glasses via the mask. All 6 variants. Editable line with effects: s-line_khoi_glow.svg.
