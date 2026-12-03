@@ -28,3 +28,4 @@
 - Burgundy background brightened (edge [74,16,28], centre [152,38,56]; was [34,6,12]/[104,22,36]), same grain + glow.
 - Burgundy now FLAT (no centre glow) #641624 [100,22,36] + fine grain, between the dark and bright tries (Khôi: bright too bright, try without glow). Bright-glow PNG kept in older/.
 - Burgundy flat darkened a touch: #56121f [86,18,31].
+- Khôi picked darkness level 2 of 3: flat burgundy #3e0c16 [62,12,22] + fine grain, no glow. (Compare sheet: burgundy-darkness-compare.jpg)
