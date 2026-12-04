@@ -1,0 +1,5 @@
+/* Fashionista Café static site: small fixes on top of the original theme CSS */
+.fc-nw { white-space: nowrap; }
+/* no lonely last word: balance headings and dish names, smarter wrapping in paragraphs */
+h1, h2, h3, h4, h5, h6, .qodef-m-title, .qodef-e-title { text-wrap: balance; }
+p, li, .qodef-m-text, .qodef-m-description, .qodef-e-description { text-wrap: pretty; }
