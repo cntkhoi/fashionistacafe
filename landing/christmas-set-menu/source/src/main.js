@@ -44,10 +44,10 @@ function bauble(pal,r,ribs){const o=new Group(),body=withHull(ribbedSphere(r,rib
 function star(s){const o=new Group(),b=withHull(starGeo(s),inkMat('gold'),1.06);o.add(b);return{obj:o,mats:[b.userData.mat],hang:s*1.02,r:s*.8}}
 function drop(pal,r){const o=new Group(),b=withHull(dropGeo(r),inkMat(pal));const cp=cap(r*.9);cp.position.y=r*1.05;o.add(b,cp);return{obj:o,mats:[b.userData.mat],hang:r*1.05+cp.userData.top,r:r*.8}}
 const threadMat=new LineBasicMaterial({color:0xd9b878,transparent:true,opacity:.55});
-function add(o,cfg){o.cfg=cfg;o.ax=(Math.random()-.5)*.25;o.az=0;o.vx=0;o.vz=0;o.spin=(Math.random()-.5)*.4;o.rot=Math.random()*6;o.flash=0;o.cx=o.cy=-99;o.p=new Vector3();o.pp=new Vector3();o.ay=undefined;o.kick=0;o.held=false;
+function add(o,cfg){o.cfg=cfg;o.ax=(Math.random()-.5)*.25;o.az=0;o.vx=0;o.vz=0;o.spin=(Math.random()-.5)*.4;o.rot=Math.random()*6;o.flash=0;o.cx=o.cy=-99;o.p=new Vector3();o.pp=new Vector3();o.ay=undefined;o.kick=0;o.held=false;o.fitK=1;
  const lg=new BufferGeometry();lg.setAttribute('position',new BufferAttribute(new Float32Array(6),3));o.line=new Line(lg,threadMat);hang.add(o.obj,o.line);ORN.push(o);return o}
 const BASE=[{make:s=>bauble('gold',.42*s,14),dx:-.92,len:.30,ph:0},{make:s=>star(.36*s),dx:.12,len:.17,ph:1.3},{make:s=>bauble('red',.27*s,12),dx:.98,len:.36,ph:2.1}];
-const WIDE=[{make:s=>drop('ivory',.3*s),dx:-2.25,len:.22,ph:.7},{make:s=>bauble('ivory',.22*s,10),dx:2.1,len:.15,ph:2.8},{make:s=>drop('gold',.24*s),dx:2.9,len:.31,ph:3.6},{make:s=>bauble('red',.2*s,10),dx:-3.0,len:.12,ph:4.4}];
+const WIDE=[{make:s=>drop('ivory',.3*s),dx:-2.3,len:.40,ph:.7},{make:s=>bauble('ivory',.22*s,10),dx:2.15,len:.30,ph:2.8},{make:s=>drop('gold',.24*s),dx:2.95,len:.48,ph:3.6},{make:s=>bauble('red',.2*s,10),dx:-3.05,len:.44,ph:4.4}];
 let unit=1,wide=false,big=null;
 function disposeObj(o){o.traverse(n=>{if(n.geometry)n.geometry.dispose()})}
 function build(){ORN.forEach(o=>{hang.remove(o.obj,o.line);disposeObj(o.obj);o.line.geometry.dispose()});ORN.length=0;
@@ -55,14 +55,15 @@ function build(){ORN.forEach(o=>{hang.remove(o.obj,o.line);disposeObj(o.obj);o.l
  if(big){sceneS.remove(big.obj);disposeObj(big.obj)}big=star(Math.max(.2,slot.offsetHeight*.4/ppwS));big.rot=0;big.spin=0;big.flash=0;sceneS.add(big.obj)}
 // stable viewport: phone URL bars change innerHeight while scrolling; only width changes rebuild
 const slot=document.getElementById('slot'),heroEl=document.getElementById('hero');
-let slotY=0,heroH=0,fitK=1;const lockEl=heroEl.querySelector('.lock');
+let slotY=0,heroH=0;const LEN=MOBILE?1:1.25;const lockEl=heroEl.querySelector('.lock');
 function measure(){const r=slot.getBoundingClientRect();slotY=r.top+scrollY+r.height/2;heroH=heroEl.offsetHeight;
- const avail=(lockEl.getBoundingClientRect().top+scrollY-24)/ppw;let k=1;for(const o of ORN){const L=o.cfg.len*visH;k=Math.min(k,(avail-o.hang-o.r*2.1)/L)}fitK=Math.max(.3,k)}
+ const lr=lockEl.getBoundingClientRect(),rg0=0,avail=(lr.top+scrollY-24)/ppw,availB=visH*.92;const rg=document.createRange();rg.selectNodeContents(lockEl.querySelector('.xmas')||lockEl);const tw=Math.min(lr.width,rg.getBoundingClientRect().width)/2/ppw;
+ for(const o of ORN){const L=o.cfg.len*visH*LEN,x=Math.abs(o.cfg.dx*unit),clear=x-o.r*1.3>tw;o.fitK=Math.max(.3,Math.min(1,((clear?availB:avail)-o.hang-o.r*2.1)/L))}}
 function resize(force){const nw=innerWidth,nh=Math.max(innerHeight,document.documentElement.clientHeight);
  if(!force&&nw===W&&Math.abs(nh-H)<160){measure();return}
  W=nw;H=nh;cv.style.height=H+'px';cvH.style.height=H+'px';R.setSize(W,H,false);RH.setSize(W,H,false);RS.setSize(SPX,SPX,false);cam.aspect=W/H;cam.updateProjectionMatrix();
  visH=2*CZ*Math.tan(FOV*Math.PI/360);visW=visH*cam.aspect;ppw=H/visH;ppwS=SPX/visH;
- const nu=Math.min(visW/3.1,visH/4.6),nwide=cam.aspect>1.15;
+ const nwide=cam.aspect>1.15,nu=Math.min(visW/3.1,visH/4.6)*(nwide?.82:1);
  if(force||Math.abs(nu-unit)>.05||nwide!==wide){unit=nu;wide=nwide;build()}measure()}
 let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>resize(false),150)});
 resize(true);if(document.fonts)document.fonts.ready.then(measure);addEventListener('load',measure);if(window.ResizeObserver){const ro=new ResizeObserver(()=>measure());ro.observe(document.body)}
@@ -84,13 +85,13 @@ const SY=()=>Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-i
 const toPage=(cx,cy)=>toWorld(cx,cy+SY());
 function burstPage(x,y,n){burst(x,y-SY()/ppw,n)}
 window.FC=window.FC||{};window.FC.burstAt=(cx,cy,n)=>{const p=toWorld(cx,cy);burst(p.x,p.y,n)};
-let px=-99,py=-99,pvx=0,pvy=0,lt=0,grab=null;
+let px=-99,py=-99,pvx=0,pvy=0,lt=0,grab=null,ptype='mouse';
 function setPtr(cx,cy){const p=toPage(cx,cy),now=performance.now(),dt=Math.max(8,now-lt)/1000;if(lt&&px>-90&&now-lt<120){pvx=pvx*.4+.6*(p.x-px)/dt;pvy=pvy*.4+.6*(p.y-py)/dt}else{pvx=pvy=0}px=p.x;py=p.y;lt=now;kick()}
 function hitOrn(x,y){if(!hang.visible)return null;let best=null,bd=1e9;for(const o of ORN){const d=Math.hypot(x-o.cx,y-o.cy);if(d<o.r*1.45&&d<bd){bd=d;best=o}}return best}
 function grabStart(cx,cy,id){const p=toPage(cx,cy);const o=hitOrn(p.x,p.y);if(!o)return false;grab={o,id,t0:performance.now(),x0:cx,y0:cy,ox:o.cx-p.x,oy:o.cy-p.y,moved:0};o.held=true;heroEl.classList.add('touched');return true}
 function grabEnd(cx,cy){if(!grab)return;const g=grab,o=g.o;o.held=false;grab=null;
  if(g.moved<10&&performance.now()-g.t0<350){const k=(Math.random()>.5?1:-1);o.kick=k*(2.2+Math.random()*1.2);o.spin+=k*(5+Math.random()*3);o.flash=1;burstPage(o.cx,o.cy,22)}}
-addEventListener('pointermove',e=>{setPtr(e.clientX,e.clientY);if(grab)grab.moved=Math.max(grab.moved,Math.hypot(e.clientX-grab.x0,e.clientY-grab.y0))},{passive:true});
+addEventListener('pointermove',e=>{ptype=e.pointerType;setPtr(e.clientX,e.clientY);if(grab)grab.moved=Math.max(grab.moved,Math.hypot(e.clientX-grab.x0,e.clientY-grab.y0))},{passive:true});
 addEventListener('pointerdown',e=>{lt=0;setPtr(e.clientX,e.clientY);if(!grabStart(e.clientX,e.clientY,e.pointerId))tapBig(e.clientX,e.clientY)},{passive:true});
 addEventListener('pointerup',e=>{grabEnd(e.clientX,e.clientY);if(e.pointerType!=='mouse'){px=py=-99}},{passive:true});
 addEventListener('pointercancel',()=>{if(grab){grab.o.held=false;grab=null}px=py=-99},{passive:true});
@@ -112,17 +113,17 @@ function loop(now){if(document.hidden){running=false;return}
  hang.visible=sy<heroH*1.05;
  if(hang.visible){const top=visH/2+.05;
  // fixed-step Verlet pendulums: gravity, inertia, air drag, length constraint
- for(const o of ORN){if(o.ay===undefined){const L0=o.cfg.len*visH*fitK;o.ax0=o.cfg.dx*unit;o.ay=top;o.p.set(o.ax0+Math.sin(o.cfg.ph*3)*.06*L0,top-L0,0);o.pp.copy(o.p);o.pp.x-=Math.cos(o.cfg.ph*2)*.004}}
+ for(const o of ORN){if(o.ay===undefined){const L0=o.cfg.len*visH*LEN*o.fitK;o.ax0=o.cfg.dx*unit;o.ay=top;o.p.set(o.ax0+Math.sin(o.cfg.ph*3)*.06*L0,top-L0,0);o.pp.copy(o.p);o.pp.x-=Math.cos(o.cfg.ph*2)*.004}}
  phys+=dt;const H2=1/120,G=24,DRAG=Math.exp(-.45*H2);let steps=0;
  while(phys>=H2&&steps<8){phys-=H2;steps++;tt+=H2;
- for(const o of ORN){const c=o.cfg,L=c.len*visH*fitK,ax=c.dx*unit,ay=top;o.L=L;
+ for(const o of ORN){const c=o.cfg,L=c.len*visH*LEN*o.fitK,ax=c.dx*unit,ay=top;o.L=L;
   if(o.ay!==ay){const d=ay-o.ay;o.p.y+=d;o.pp.y+=d}o.ay=ay;o.ax0=ax;
   let vx=(o.p.x-o.pp.x)*DRAG,vy=(o.p.y-o.pp.y)*DRAG,vz=(o.p.z-o.pp.z)*DRAG;o.pp.copy(o.p);
   let fx=0,fy=-G,fz=-o.p.z*6;
   if(!reduce){fx+=Math.sin(tt*.55+c.ph)*.35+Math.sin(tt*1.7+c.ph*2)*.12}
   if(o.kick){fx+=o.kick*140;fz+=o.kick*30;o.kick=0}
   // brushing past with the mouse or finger nudges it with the hand's speed
-  if(!o.held&&px>-90){const d=Math.hypot(px-o.cx,py-o.cy),R0=o.r*1.6;if(d<R0){const k=(1-d/R0)*9;fx+=pvx*k;fz+=pvy*k*.25;if(Math.abs(pvx)>.3)heroEl.classList.add('touched')}}
+  if(!o.held&&px>-90){const d=Math.hypot(px-o.cx,py-o.cy),R0=o.r*1.6;if(d<R0){const k=(1-d/R0)*(ptype==='mouse'?3:7),hv=Math.max(-5,Math.min(5,pvx));fx+=hv*k;fz+=Math.max(-5,Math.min(5,pvy))*k*.2;if(Math.abs(pvx)>.3)heroEl.classList.add('touched')}}
   o.p.x+=vx+fx*H2*H2;o.p.y+=vy+fy*H2*H2;o.p.z+=vz+fz*H2*H2;
   if(o.held&&grab&&grab.o===o){// follow the finger with a soft spring, keeping the rope taut
    tv.set(px+grab.ox-ax,py+grab.oy-ay,0);if(tv.lengthSq()<1e-6)tv.set(0,-1,0);tv.normalize();
