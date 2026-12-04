@@ -15,11 +15,11 @@ head='''<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a070e">
 <title>Christmas Dinner | Fashionista Café</title>
-<meta name="description" content="Christmas Dinner at Fashionista Café: a nine-course menu served throughout December at 22B Phùng Khắc Khoan, Sài Gòn. 2.400.000++ VND per guest.">
+<meta name="description" content="Christmas Dinner at Fashionista Café: a six-course menu served throughout December at 22B Phùng Khắc Khoan, Sài Gòn. 2.400.000++ VND per guest.">
 <link rel="canonical" href="https://fashionistacafe.com/christmas-set-menu/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Christmas Dinner at Fashionista Café">
-<meta property="og:description" content="A nine-course menu, served throughout December.">
+<meta property="og:description" content="A six-course menu, served throughout December.">
 <meta property="og:url" content="https://fashionistacafe.com/christmas-set-menu/">
 <meta property="og:image" content="https://fashionistacafe.com/christmas-set-menu/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">

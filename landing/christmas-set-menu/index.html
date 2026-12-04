@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a070e">
 <title>Christmas Dinner | Fashionista Café</title>
-<meta name="description" content="Christmas Dinner at Fashionista Café: a nine-course menu served throughout December at 22B Phùng Khắc Khoan, Sài Gòn. 2.400.000++ VND per guest.">
+<meta name="description" content="Christmas Dinner at Fashionista Café: a six-course menu served throughout December at 22B Phùng Khắc Khoan, Sài Gòn. 2.400.000++ VND per guest.">
 <link rel="canonical" href="https://fashionistacafe.com/christmas-set-menu/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Christmas Dinner at Fashionista Café">
-<meta property="og:description" content="A nine-course menu, served throughout December.">
+<meta property="og:description" content="A six-course menu, served throughout December.">
 <meta property="og:url" content="https://fashionistacafe.com/christmas-set-menu/">
 <meta property="og:image" content="https://fashionistacafe.com/christmas-set-menu/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -147,7 +147,7 @@
    PICTURE WebGL ornaments (ribbed baubles, brand star, drop finial) drawn flat with a banded halftone ink shader, swinging on gold threads, pushed and tapped by the guest; gold dust drifts over the whole page
    COLOUR burgundy #3e0c16 ground with a warm centre glow, champagne gold #d9b878, ivory ink #f1e7d3, one deep red bauble
    TYPE Pinyon Script for "Christmas", EB Garamond for everything else (lining figures)
-   LAYOUT first screen: ornaments in the top half, title lockup in the lower half; then intro, nine courses, price, visit, footer; phone first */
+   LAYOUT first screen: ornaments in the top half, title lockup in the lower half; then intro, six courses, price, visit, footer; phone first */
 :root{color-scheme:dark;--bg:#3e0c16;--bg2:#2a070e;--ink:#f1e7d3;--soft:#cdbf a6;--gold:#d9b878;--gold2:#e9cf98;--mute:#b9a88a;--line:rgba(217,184,120,.35)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg2)}
@@ -192,6 +192,9 @@ section{padding-block:clamp(64px,10vw,120px)}
 ol{list-style:none;margin:0 auto;padding:0;max-width:640px}
 li.c{position:relative;padding:20px 12px 22px;cursor:pointer;border-radius:2px;transition:background .6s;-webkit-tap-highlight-color:transparent}
 li.c:hover{background:rgba(217,184,120,.04)}
+.g .d{font-size:clamp(20px,2.6vw,24px)}
+.g .amp{font-style:italic;color:var(--mute)}
+.gn{display:block;margin-top:4px;font-style:italic;font-size:16px;color:var(--gold)}
 .n{display:block;font-style:italic;font-size:15px;color:var(--gold);letter-spacing:.08em;margin-bottom:4px}
 .d{display:block;font-size:clamp(23px,3vw,28px);line-height:1.25;color:var(--ink);background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,#fff1cf 50%,var(--ink) 60%,var(--ink) 100%) no-repeat;background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 li.c.lit .d{animation:sheen 1.6s ease forwards}
@@ -240,13 +243,13 @@ footer p{margin:4px 0}
       <p class="inv fade" style="animation-delay:.5s">You are invited to</p>
       <h1><span class="xmas fade" id="xmas" style="animation-delay:.8s">Christmas</span><span class="din fade" style="animation-delay:1.2s">Dinner</span></h1>
       <p class="at fade" style="animation-delay:1.6s">at <b>Fashionista Café</b></p>
-      <p class="when fade" style="animation-delay:1.9s">Nine courses, served throughout December</p>
+      <p class="when fade" style="animation-delay:1.9s">Six courses, served throughout December</p>
     </div>
     <p class="hint fade" style="animation-delay:2.8s">Touch the ornaments</p>
   </div>
 
   <section class="in">
-    <p class="lead">In December the old villa keeps a slower hour. The candles are lit before the first guest arrives, and the kitchen prepares <em>nine courses</em> to be served one at a time, each given the room it needs before the next one comes to the table.</p>
+    <p class="lead">In December the old villa keeps a slower hour. The candles are lit before the first guest arrives, and the kitchen prepares <em>six courses</em> to be served one at a time, each given the room it needs before the next one comes to the table.</p>
   </section>
 
   <section class="in menu" id="menu" style="padding-top:0">
@@ -292,17 +295,16 @@ footer p{margin:4px 0}
 <script>
 {
 const COURSES=[
- ["Canapés"],
- ["Amuse Bouche"],
  ["Yellowtail Amberjack","Basil Sorbet","Salsa"],
  ["Tiger Prawn Mousse","Zucchini","Sugar Snap Peas"],
  ["Jelly Noodle","Hokkaido Scallops","Caviar","Soup"],
  ["Guinea Fowl","Mousse","Custard"],
  ["Sendai Wagyu","Corn","Café de Paris"],
- ["Ben Tre Chocolate Brownie"],
- ["Petit Fours"]];
-const RN=["I","II","III","IV","V","VI","VII","VIII","IX"];
-document.getElementById('courses').innerHTML=COURSES.map((c,i)=>`<li class="c"><span class="n">${RN[i]}</span><span class="d">${c[0]}</span>${c.length>1?`<span class="a">${c.slice(1).map(x=>`<s></s><span>${x}</span>`).join('')}<s></s></span>`:''}</li>`).join('');
+ ["Ben Tre Chocolate Brownie"]];
+const RN=["I","II","III","IV","V","VI"];
+const li=(n,c)=>`<li class="c"><span class="n">${n}</span><span class="d">${c[0]}</span>${c.length>1?`<span class="a">${c.slice(1).map(x=>`<s></s><span>${x}</span>`).join('')}<s></s></span>`:''}</li>`;
+const gift=(label,items)=>`<li class="c g"><span class="n">${label}</span><span class="d">${items.join('<i class="amp"> &amp; </i>')}</span><span class="gn">With our compliments</span></li>`;
+document.getElementById('courses').innerHTML=gift('To begin',['Canapés','Amuse Bouche'])+COURSES.map((c,i)=>li(RN[i],c)).join('')+gift('To close',['Petit Fours']);
 // sticky bar after hero
 const bar=document.getElementById('bar'),hero=document.getElementById('hero');
 const io=new IntersectionObserver(e=>{bar.classList.toggle('on',!e[0].isIntersecting)},{threshold:.05});io.observe(hero);
