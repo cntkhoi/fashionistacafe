@@ -1,14 +1,15 @@
 import {WebGLRenderer,Scene,PerspectiveCamera,ShaderMaterial,MeshBasicMaterial,LineBasicMaterial,Color,Group,Mesh,Line,Points,BufferGeometry,BufferAttribute,SphereGeometry,ExtrudeGeometry,LatheGeometry,CylinderGeometry,TorusGeometry,Shape,Vector2,Vector3,DoubleSide,BackSide,AdditiveBlending,ColorManagement,LinearSRGBColorSpace} from 'three';
 ColorManagement.enabled=false;
-const cv=document.getElementById('gl');
+const cv=document.getElementById('gl'),cvH=document.getElementById('glh'),cvS=document.getElementById('gls');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOBILE=Math.min(screen.width,innerWidth)<760||matchMedia('(pointer:coarse)').matches;
-let R;
-try{R=new WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){R=null}
+let R,RH,RS;
+const mk=(c,aa)=>{const r=new WebGLRenderer({canvas:c,antialias:aa,alpha:true,powerPreference:'high-performance'});r.outputColorSpace=LinearSRGBColorSpace;r.setClearColor(0,0);return r};
+try{R=mk(cv,false);RH=mk(cvH,true);RS=mk(cvS,true)}catch(e){R=null}
 if(R){
-R.outputColorSpace=LinearSRGBColorSpace;
-let DPR=Math.min(devicePixelRatio||1,MOBILE?1.5:1.75);R.setPixelRatio(DPR);R.setClearColor(0,0);
-const scene=new Scene(),FOV=30,CZ=10,cam=new PerspectiveCamera(FOV,1,.1,60);cam.position.z=CZ;
+let DPR=Math.min(devicePixelRatio||1,MOBILE?1.5:1.75);[R,RH,RS].forEach(r=>r.setPixelRatio(DPR));
+const scene=new Scene(),sceneH=new Scene(),sceneS=new Scene(),FOV=30,CZ=10,cam=new PerspectiveCamera(FOV,1,.1,60),camS=new PerspectiveCamera(FOV,1,.1,60);cam.position.z=CZ;camS.position.z=CZ;
+const SPX=240;let ppwS=1;
 let W=0,H=0,visH=1,visW=1,ppw=1;
 const VS=`varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}`;
 const FS=`precision mediump float;uniform vec3 c0,c1,c2,c3,hl;uniform float dpr,flash;varying vec3 vN;varying vec3 vV;
@@ -38,7 +39,7 @@ function dropGeo(r){const pts=[];for(let i=0;i<=32;i++){const t=i/32,y=r*(1.1-2.
 const capMat=inkMat('dark');
 function cap(r){const g=new Group();const c=withHull(new CylinderGeometry(r*.2,r*.24,r*.24,20),capMat,1.08);c.position.y=r*.12;
  const ring=withHull(new TorusGeometry(r*.09,r*.025,8,20),capMat,1.12);ring.position.y=r*.3;g.add(c,ring);g.userData.top=r*.4;return g}
-const ORN=[],hang=new Group();scene.add(hang);
+const ORN=[],hang=new Group();sceneH.add(hang);
 function bauble(pal,r,ribs){const o=new Group(),body=withHull(ribbedSphere(r,ribs,.035),inkMat(pal));const cp=cap(r);cp.position.y=r*.93;o.add(body,cp);return{obj:o,mats:[body.userData.mat],hang:r*.93+cp.userData.top,r}}
 function star(s){const o=new Group(),b=withHull(starGeo(s),inkMat('gold'),1.06);o.add(b);return{obj:o,mats:[b.userData.mat],hang:s*1.02,r:s*.8}}
 function drop(pal,r){const o=new Group(),b=withHull(dropGeo(r),inkMat(pal));const cp=cap(r*.9);cp.position.y=r*1.05;o.add(b,cp);return{obj:o,mats:[b.userData.mat],hang:r*1.05+cp.userData.top,r:r*.8}}
@@ -51,7 +52,7 @@ let unit=1,wide=false,big=null;
 function disposeObj(o){o.traverse(n=>{if(n.geometry)n.geometry.dispose()})}
 function build(){ORN.forEach(o=>{hang.remove(o.obj,o.line);disposeObj(o.obj);o.line.geometry.dispose()});ORN.length=0;
  (wide?BASE.concat(WIDE):BASE).forEach(c=>add(c.make(unit),c));
- if(big){scene.remove(big.obj);disposeObj(big.obj)}big=star(Math.max(.2,slot.offsetHeight*.4/ppw));big.rot=0;big.spin=0;big.flash=0;scene.add(big.obj)}
+ if(big){sceneS.remove(big.obj);disposeObj(big.obj)}big=star(Math.max(.2,slot.offsetHeight*.4/ppwS));big.rot=0;big.spin=0;big.flash=0;sceneS.add(big.obj)}
 // stable viewport: phone URL bars change innerHeight while scrolling; only width changes rebuild
 const slot=document.getElementById('slot'),heroEl=document.getElementById('hero');
 let slotY=0,heroH=0,fitK=1;const lockEl=heroEl.querySelector('.lock');
@@ -59,8 +60,8 @@ function measure(){const r=slot.getBoundingClientRect();slotY=r.top+scrollY+r.he
  const avail=(lockEl.getBoundingClientRect().top+scrollY-24)/ppw;let k=1;for(const o of ORN){const L=o.cfg.len*visH;k=Math.min(k,(avail-o.hang-o.r*2.1)/L)}fitK=Math.max(.3,k)}
 function resize(force){const nw=innerWidth,nh=Math.max(innerHeight,document.documentElement.clientHeight);
  if(!force&&nw===W&&Math.abs(nh-H)<160){measure();return}
- W=nw;H=nh;cv.style.height=H+'px';R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();
- visH=2*CZ*Math.tan(FOV*Math.PI/360);visW=visH*cam.aspect;ppw=H/visH;
+ W=nw;H=nh;cv.style.height=H+'px';cvH.style.height=H+'px';R.setSize(W,H,false);RH.setSize(W,H,false);RS.setSize(SPX,SPX,false);cam.aspect=W/H;cam.updateProjectionMatrix();
+ visH=2*CZ*Math.tan(FOV*Math.PI/360);visW=visH*cam.aspect;ppw=H/visH;ppwS=SPX/visH;
  const nu=Math.min(visW/3.1,visH/4.6),nwide=cam.aspect>1.15;
  if(force||Math.abs(nu-unit)>.05||nwide!==wide){unit=nu;wide=nwide;build()}measure()}
 let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>resize(false),150)});
@@ -79,34 +80,37 @@ bg.setAttribute('position',new BufferAttribute(bp,3));bg.setAttribute('aS',new B
 const sparks=new Points(bg,dustMat);sparks.frustumCulled=false;scene.add(sparks);let bi=0,live=0;
 function burst(x,y,n){for(let k=0;k<n;k++){const i=bi++%NB,a=Math.random()*6.283,sp=.6+Math.random()*1.8;bp[i*3]=x;bp[i*3+1]=y;bp[i*3+2]=.5;bd[i].vx=Math.cos(a)*sp;bd[i].vy=Math.sin(a)*sp+.6;bd[i].life=1;bs[i]=2.5+Math.random()*3.5}live=2;kick()}
 const toWorld=(cx,cy)=>({x:(cx/W-.5)*visW,y:(.5-cy/H)*visH});
+const SY=()=>Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
+const toPage=(cx,cy)=>toWorld(cx,cy+SY());
+function burstPage(x,y,n){burst(x,y-SY()/ppw,n)}
 window.FC=window.FC||{};window.FC.burstAt=(cx,cy,n)=>{const p=toWorld(cx,cy);burst(p.x,p.y,n)};
 let px=-99,py=-99,pvx=0,pvy=0,lt=0,grab=null;
-function setPtr(cx,cy){const p=toWorld(cx,cy),now=performance.now(),dt=Math.max(8,now-lt)/1000;if(lt&&px>-90&&now-lt<120){pvx=pvx*.4+.6*(p.x-px)/dt;pvy=pvy*.4+.6*(p.y-py)/dt}else{pvx=pvy=0}px=p.x;py=p.y;lt=now;kick()}
+function setPtr(cx,cy){const p=toPage(cx,cy),now=performance.now(),dt=Math.max(8,now-lt)/1000;if(lt&&px>-90&&now-lt<120){pvx=pvx*.4+.6*(p.x-px)/dt;pvy=pvy*.4+.6*(p.y-py)/dt}else{pvx=pvy=0}px=p.x;py=p.y;lt=now;kick()}
 function hitOrn(x,y){if(!hang.visible)return null;let best=null,bd=1e9;for(const o of ORN){const d=Math.hypot(x-o.cx,y-o.cy);if(d<o.r*1.45&&d<bd){bd=d;best=o}}return best}
-function grabStart(cx,cy,id){const p=toWorld(cx,cy);const o=hitOrn(p.x,p.y);if(!o)return false;grab={o,id,t0:performance.now(),x0:cx,y0:cy,ox:o.cx-p.x,oy:o.cy-p.y,moved:0};o.held=true;heroEl.classList.add('touched');return true}
+function grabStart(cx,cy,id){const p=toPage(cx,cy);const o=hitOrn(p.x,p.y);if(!o)return false;grab={o,id,t0:performance.now(),x0:cx,y0:cy,ox:o.cx-p.x,oy:o.cy-p.y,moved:0};o.held=true;heroEl.classList.add('touched');return true}
 function grabEnd(cx,cy){if(!grab)return;const g=grab,o=g.o;o.held=false;grab=null;
- if(g.moved<10&&performance.now()-g.t0<350){const k=(Math.random()>.5?1:-1);o.kick=k*(2.2+Math.random()*1.2);o.spin+=k*(5+Math.random()*3);o.flash=1;burst(o.cx,o.cy,22)}}
+ if(g.moved<10&&performance.now()-g.t0<350){const k=(Math.random()>.5?1:-1);o.kick=k*(2.2+Math.random()*1.2);o.spin+=k*(5+Math.random()*3);o.flash=1;burstPage(o.cx,o.cy,22)}}
 addEventListener('pointermove',e=>{setPtr(e.clientX,e.clientY);if(grab)grab.moved=Math.max(grab.moved,Math.hypot(e.clientX-grab.x0,e.clientY-grab.y0))},{passive:true});
-addEventListener('pointerdown',e=>{lt=0;setPtr(e.clientX,e.clientY);if(!grabStart(e.clientX,e.clientY,e.pointerId)){const p=toWorld(e.clientX,e.clientY);tapBig(p.x,p.y)}},{passive:true});
+addEventListener('pointerdown',e=>{lt=0;setPtr(e.clientX,e.clientY);if(!grabStart(e.clientX,e.clientY,e.pointerId))tapBig(e.clientX,e.clientY)},{passive:true});
 addEventListener('pointerup',e=>{grabEnd(e.clientX,e.clientY);if(e.pointerType!=='mouse'){px=py=-99}},{passive:true});
 addEventListener('pointercancel',()=>{if(grab){grab.o.held=false;grab=null}px=py=-99},{passive:true});
 document.addEventListener('pointerleave',()=>{px=py=-99});
 // a finger that lands on an ornament holds it instead of scrolling the page
-addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length===1&&hitOrn(toWorld(t.clientX,t.clientY).x,toWorld(t.clientX,t.clientY).y))e.preventDefault()},{passive:false});
+addEventListener('touchstart',e=>{const t=e.touches[0];if(e.touches.length===1){const q=toPage(t.clientX,t.clientY);if(hitOrn(q.x,q.y))e.preventDefault()}},{passive:false});
 addEventListener('touchmove',e=>{if(grab){e.preventDefault();const t=e.touches[0];setPtr(t.clientX,t.clientY);grab.moved=Math.max(grab.moved,Math.hypot(t.clientX-grab.x0,t.clientY-grab.y0))}},{passive:false});
-function tapBig(x,y){if(big&&big.obj.visible&&Math.hypot(x-big.cx,y-big.cy)<big.r*1.6){big.spin+=9;big.flash=1;burst(big.cx,big.cy,30)}}
+function tapBig(cx,cy){const r=slot.getBoundingClientRect(),mx=r.left+r.width/2,my=r.top+r.height/2;if(Math.hypot(cx-mx,cy-my)<r.width*.55){big.spin+=9;big.flash=1;const p=toWorld(mx,my);burst(p.x,p.y,30)}}
 // loop with adaptive resolution
 const UPV=new Vector3(0,1,0),tv=new Vector3();let phys=0,tt=0;let last=performance.now(),t=0,running=false,acc=0,fr=0,slowRuns=0;
 function kick(){if(!running&&!document.hidden){running=true;last=performance.now();requestAnimationFrame(loop)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 addEventListener('scroll',kick,{passive:true});
-function setDPR(d){DPR=d;R.setPixelRatio(d);R.setSize(W,H,false);allMats.forEach(m=>m.uniforms.dpr.value=d);dustMat.uniforms.dpr.value=d}
+function setDPR(d){DPR=d;[R,RH].forEach(r=>{r.setPixelRatio(d);r.setSize(W,H,false)});RS.setPixelRatio(d);RS.setSize(SPX,SPX,false);allMats.forEach(m=>m.uniforms.dpr.value=d);dustMat.uniforms.dpr.value=d}
 function loop(now){if(document.hidden){running=false;return}
  const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;t+=dt;
  if(raw<.2){acc+=raw;fr++;if(fr===45){const avg=acc/fr;acc=0;fr=0;if(avg>.026&&DPR>1){if(++slowRuns>=2){setDPR(Math.max(1,DPR-.25));slowRuns=0}}else slowRuns=0}}
- const sy=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
+ const sy=SY();
  hang.visible=sy<heroH*1.05;
- if(hang.visible){const top=visH/2+.05+sy/ppw;
+ if(hang.visible){const top=visH/2+.05;
  // fixed-step Verlet pendulums: gravity, inertia, air drag, length constraint
  for(const o of ORN){if(o.ay===undefined){const L0=o.cfg.len*visH*fitK;o.ax0=o.cfg.dx*unit;o.ay=top;o.p.set(o.ax0+Math.sin(o.cfg.ph*3)*.06*L0,top-L0,0);o.pp.copy(o.p);o.pp.x-=Math.cos(o.cfg.ph*2)*.004}}
  phys+=dt;const H2=1/120,G=24,DRAG=Math.exp(-.45*H2);let steps=0;
@@ -136,21 +140,23 @@ function loop(now){if(document.hidden){running=false;return}
   o.cx=o.obj.position.x;o.cy=o.obj.position.y;
   if(o.flash>.001){o.flash*=1-3*dt;o.mats.forEach(m=>m.uniforms.flash.value=o.flash)}
   const a=o.line.geometry.attributes.position.array;a[0]=ax;a[1]=ay;a[2]=0;a[3]=o.p.x;a[4]=o.p.y;a[5]=o.p.z;o.line.geometry.attributes.position.needsUpdate=true}}
- // big star tracks the slot from cached document offset (no layout reads per frame)
- const scy=slotY-sy,vis=scy>-150&&scy<H+150;big.obj.visible=vis;
- if(vis){const p=toWorld(W/2,scy);big.obj.position.set(p.x,p.y,0);big.cx=p.x;big.cy=p.y;
+ // the closing star renders in its own canvas inside the slot, so it scrolls with the text natively
+ const scy=slotY-sy,vis=scy>-200&&scy<H+200;
+ if(vis){big.obj.position.set(0,0,0);
   big.spin*=1-1.2*dt;big.rot+=big.spin*dt;if(Math.abs(big.spin)<.6){const tgt=Math.round(big.rot/Math.PI)*Math.PI;big.rot+=(tgt-big.rot)*Math.min(1,dt*2.5)}big.obj.rotation.set(Math.sin(t*.6)*.12,big.rot+(reduce?0:Math.sin(t*.5)*.45),Math.sin(t*.4)*.06);
   if(big.flash>.001){big.flash*=1-3*dt;big.mats[0].uniforms.flash.value=big.flash}}
- if(!reduce){for(let i=0;i<NP;i++){const v=pv[i];let x=pp[i*3],y=pp[i*3+1];const ddx=x-px,ddy=y-py,dd=ddx*ddx+ddy*ddy;
+ if(!reduce){for(let i=0;i<NP;i++){const v=pv[i];let x=pp[i*3],y=pp[i*3+1];const ddx=x-px,ddy=y-(py-sy/ppw),dd=ddx*ddx+ddy*ddy;
   if(dd<.6){const f=(.6-dd)*3;v.vx+=ddx*f*dt*4;v.vy2+=ddy*f*dt*4}
   v.vx*=1-2*dt;v.vy2*=1-2*dt;x+=(Math.sin(t*v.sw+pph[i])*.08+v.vx)*dt;y+=(-v.vy+v.vy2)*dt;
   if(y<-visH*.7){y=visH*.7;x=(Math.random()-.5)*visW*1.6}if(x>visW*.85)x=-visW*.85;if(x<-visW*.85)x=visW*.85;pp[i*3]=x;pp[i*3+1]=y}
   pg.attributes.position.needsUpdate=true}
  if(live>0){let any=false;for(let i=0;i<NB;i++){const b=bd[i];if(b.life<=0)continue;any=true;b.life-=dt*.8;b.vy-=1.2*dt;b.vx*=1-1.2*dt;bp[i*3]+=b.vx*dt;bp[i*3+1]+=b.vy*dt;bs[i]=b.life>0?bs[i]*(1-.4*dt):0;if(b.life<=0)bp[i*3+1]=999}
   bg.attributes.position.needsUpdate=true;bg.attributes.aS.needsUpdate=true;if(!any)live--}
- dustMat.uniforms.t.value=t;R.render(scene,cam);
+ dustMat.uniforms.t.value=t;R.render(scene,cam);if(hang.visible)RH.render(sceneH,cam);if(vis)RS.render(sceneS,camS);
  // reduced motion: draw only while something moves
  if(reduce&&!grab&&!ORN.some(o=>o.p.distanceToSquared(o.pp)>1e-8||o.flash>.01)&&live<=0&&Math.abs(big.spin)<.01){running=false;return}
  requestAnimationFrame(loop)}
+// compile the star's shaders up front so reaching it never stalls a scroll
+RS.render(sceneS,camS);
 kick();
 }

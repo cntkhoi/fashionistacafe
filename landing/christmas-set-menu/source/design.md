@@ -10,3 +10,4 @@
 - v5: removed the 'With our compliments' line (Khôi).
 - v6: Khôi's screen recording: pulling down at the top (iOS bounce) made ropes start below the frame top. Fix: overscroll-behavior none + scroll offset clamped to [0, max].
 - v7: removed 'Touch the ornaments' hint (Khôi). Closing star: smaller gap above (menu bottom 48px, visit top 8px), star sized to its 160px slot, slot re-measured with ResizeObserver; star faces front with a gentle sway, tap spins it and it settles back.
+- v8: Khôi's recording: closing star jittered vs text while scrolling (fixed WebGL canvas lags iOS compositor scroll by a frame). Fix: 3 canvases: fixed one only for gold dust/sparks (not tied to content), hero canvas inside .hero (ornaments, page-top coords), star canvas inside its slot. Content-anchored 3D now scrolls natively with the DOM. Star shaders precompiled at load. URL must stay https://fashionistacafe.com/christmas-set-menu/ (QR baked into the story video).

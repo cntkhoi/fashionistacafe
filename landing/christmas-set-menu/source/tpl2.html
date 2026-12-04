@@ -17,6 +17,9 @@ html{background:var(--bg2);overscroll-behavior-y:none}
 body{overscroll-behavior-y:none}
 body{margin:0;background:var(--bg2);color:var(--ink);font:17px/1.6 'EB Garamond',Georgia,serif;font-variant-numeric:lining-nums;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .bgl{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:0;pointer-events:none;background:url(data:image/png;base64,__GRAIN__),radial-gradient(120% 70% at 50% 18%,#6b1828 0%,#3e0c16 45%,#22050b 100%)}
+#glh{position:absolute;left:0;top:0;width:100%;height:100lvh;pointer-events:none;display:block}
+#gls{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;pointer-events:none;display:block}
+.hero{overflow:hidden}
 #gl{position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:1;pointer-events:none;display:block}
 main,header,footer{position:relative;z-index:2}
 a{color:inherit}
@@ -69,7 +72,7 @@ li.c.lit .d{animation:sheen 1.6s ease forwards}
 .pu{font-style:italic;color:#d9cdb6;font-size:19px}
 .pn{margin-top:14px!important;font-size:14px;color:var(--mute)}
 .visit{text-align:center}
-.slot{height:160px;width:160px;margin:0 auto 30px;touch-action:pan-y;cursor:pointer}
+.slot{position:relative;height:160px;width:160px;margin:0 auto 30px;touch-action:pan-y;cursor:pointer}
 .visit h2{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(50px,8vw,76px);line-height:1.1;margin:0;color:var(--gold2)}
 .visit .lead{margin-top:10px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 0}
@@ -98,6 +101,7 @@ footer p{margin:4px 0}
 </header>
 <main>
   <div class="hero" id="hero">
+    <canvas id="glh" aria-hidden="true"></canvas>
     <div class="frame"><i></i><i></i><i></i><i></i></div>
     <div class="lock">
       <p class="inv fade" style="animation-delay:.5s">You are invited to</p>
@@ -125,7 +129,7 @@ footer p{margin:4px 0}
   </section>
 
   <section class="in visit" id="visit" style="padding-top:8px">
-    <div class="slot" id="slot" aria-hidden="true"></div>
+    <div class="slot" id="slot" aria-hidden="true"><canvas id="gls"></canvas></div>
     <h2>Merry Christmas</h2>
     <p class="lead">A table under the eaves of a French villa, held quietly for your evening. Reserve on our website, or send us a message and we will reply in person.</p>
     <div class="cta">
