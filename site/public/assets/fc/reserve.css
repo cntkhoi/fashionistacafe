@@ -179,3 +179,6 @@ form.submitting .wpcf7-spinner {
 /* FC static site additions */
 .fc-reserve-form .wpcf7-response-output { text-align: center; line-height: 1.6; }
 .fc-reserve-form.submitting .wpcf7-submit { opacity: .6; pointer-events: none; }
+.fc-reserve-form.sent .wpcf7-response-output { border: 1px solid rgba(255,255,255,.35); }
+.fc-reserve-form.invalid .wpcf7-response-output,
+.fc-reserve-form.failed .wpcf7-response-output { border: 1px solid #b4646a; }
