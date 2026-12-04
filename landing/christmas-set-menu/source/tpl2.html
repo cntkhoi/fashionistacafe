@@ -164,7 +164,7 @@ const COURSES=[
  ["Ben Tre Chocolate Brownie"]];
 const RN=["I","II","III","IV","V","VI"];
 const li=(n,c)=>`<li class="c"><span class="n">${n}</span><span class="d">${c[0]}</span>${c.length>1?`<span class="a">${c.slice(1).map(x=>`<s></s><span>${x}</span>`).join('')}<s></s></span>`:''}</li>`;
-const gift=(label,items)=>`<li class="c g"><span class="n">${label}</span><span class="d">${items.join('<i class="amp"> &amp; </i>')}</span><span class="gn">With our compliments</span></li>`;
+const gift=(label,items)=>`<li class="c g"><span class="n">${label}</span><span class="d">${items.join('<i class="amp"> &amp; </i>')}</span></li>`;
 document.getElementById('courses').innerHTML=gift('To begin',['Canapés','Amuse Bouche'])+COURSES.map((c,i)=>li(RN[i],c)).join('')+gift('To close',['Petit Fours']);
 // sticky bar after hero
 const bar=document.getElementById('bar'),hero=document.getElementById('hero');
