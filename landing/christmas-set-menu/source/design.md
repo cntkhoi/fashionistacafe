@@ -8,3 +8,4 @@
 - v3 (2026-12-04): Khôi (phone test): rope detached from ornament when swinging, motion felt like no inertia/<60fps. Fixed: rope/ornament now share one Verlet pendulum (fixed 120 Hz substeps, gravity 24, air drag, length constraint), ornament oriented along the rope with a quaternion. Touching an ornament grabs it (page scroll blocked only on that touch), drag and release throws it; quick tap kicks + spins + sparks; ornaments collide with each other. Static site build in site/ for /christmas-set-menu/.
 - v4 (2026-12-04): Khôi: it is a SIX-course menu. Canapés + Amuse Bouche (to begin) and Petit Fours (to close) are complimentary, not numbered courses. Numbering I-VI; copy says six courses.
 - v5: removed the 'With our compliments' line (Khôi).
+- v6: Khôi's screen recording: pulling down at the top (iOS bounce) made ropes start below the frame top. Fix: overscroll-behavior none + scroll offset clamped to [0, max].

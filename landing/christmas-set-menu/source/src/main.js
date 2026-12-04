@@ -104,7 +104,7 @@ function setDPR(d){DPR=d;R.setPixelRatio(d);R.setSize(W,H,false);allMats.forEach
 function loop(now){if(document.hidden){running=false;return}
  const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;t+=dt;
  if(raw<.2){acc+=raw;fr++;if(fr===45){const avg=acc/fr;acc=0;fr=0;if(avg>.026&&DPR>1){if(++slowRuns>=2){setDPR(Math.max(1,DPR-.25));slowRuns=0}}else slowRuns=0}}
- const sy=scrollY;
+ const sy=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
  hang.visible=sy<heroH*1.05;
  if(hang.visible){const top=visH/2+.05+sy/ppw;
  // fixed-step Verlet pendulums: gravity, inertia, air drag, length constraint
