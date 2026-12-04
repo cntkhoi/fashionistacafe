@@ -28,11 +28,11 @@ head='''<!doctype html>
 <link rel="apple-touch-icon" href="https://fashionistacafe.com/wp-content/uploads/2025/01/cropped-Logo_Fashionista_Cafe_Circle_Light@4x-180x180.png">
 <link rel="preload" href="fonts/SlGUmQSNjdsmc35JDF1K5GR1SDk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/6xKpdSJbL9-e9LuoeQiDRQR8WOXaOg.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="app.js?v=2" as="script">
+<link rel="preload" href="app.js?v=3" as="script">
 <style>
 '''+fonts+'\n</style>\n'
 body=s[s.index('<style>'):].replace('data:image/png;base64,'+open('grain.b64').read(),'grain.png')
-body=body.replace('__APP__','<script src="app.js?v=2" defer></script>')
+body=body.replace('__APP__','<script src="app.js?v=3" defer></script>')
 os.makedirs('site',exist_ok=True)
 open('site/index.html','w').write(head+'</head>\n<body>\n'.join([''])+body.replace('<style>','<style>',1).replace('</style>','</style>\n</head>\n<body>',1)+'\n</body>\n</html>\n')
 import shutil,base64;shutil.copy('app.js','site/app.js');open('site/grain.png','wb').write(base64.b64decode(open('grain.b64').read()))

@@ -7,7 +7,7 @@ let R,RH,RS;
 const mk=(c,aa)=>{const r=new WebGLRenderer({canvas:c,antialias:aa,alpha:true,powerPreference:'high-performance'});r.outputColorSpace=LinearSRGBColorSpace;r.setClearColor(0,0);return r};
 try{R=mk(cv,false);RH=mk(cvH,true);RS=mk(cvS,true)}catch(e){R=null}
 if(R){
-let DPR=Math.min(devicePixelRatio||1,MOBILE?1.5:1.75);[R,RH,RS].forEach(r=>r.setPixelRatio(DPR));
+const DEV=devicePixelRatio||1;let DPR=Math.min(DEV,2);const DPRD=Math.min(DEV,1.5),DPRS=Math.min(DEV,3);RH.setPixelRatio(DPR);R.setPixelRatio(DPRD);RS.setPixelRatio(DPRS);
 const scene=new Scene(),sceneH=new Scene(),sceneS=new Scene(),FOV=30,CZ=10,cam=new PerspectiveCamera(FOV,1,.1,60),camS=new PerspectiveCamera(FOV,1,.1,60);cam.position.z=CZ;camS.position.z=CZ;
 const SPX=240;let ppwS=1;
 let W=0,H=0,visH=1,visW=1,ppw=1;
@@ -70,7 +70,7 @@ resize(true);if(document.fonts)document.fonts.ready.then(measure);addEventListen
 const NP=MOBILE?110:260,pg=new BufferGeometry(),pp=new Float32Array(NP*3),ps=new Float32Array(NP),pph=new Float32Array(NP),pv=[];
 for(let i=0;i<NP;i++){pp[i*3]=(Math.random()-.5)*visW*1.6;pp[i*3+1]=(Math.random()-.5)*visH*1.3;pp[i*3+2]=-4+Math.random()*7;ps[i]=1.5+Math.random()*3.2;pph[i]=Math.random()*6.28;pv.push({vy:.08+Math.random()*.22,vx:0,vy2:0,sw:.1+Math.random()*.3})}
 pg.setAttribute('position',new BufferAttribute(pp,3));pg.setAttribute('aS',new BufferAttribute(ps,1));pg.setAttribute('aP',new BufferAttribute(pph,1));
-const dustMat=new ShaderMaterial({transparent:true,depthWrite:false,blending:AdditiveBlending,uniforms:{t:{value:0},dpr:{value:DPR},col:{value:hex('#f3d9a0')}},
+const dustMat=new ShaderMaterial({transparent:true,depthWrite:false,blending:AdditiveBlending,uniforms:{t:{value:0},dpr:{value:DPRD},col:{value:hex('#f3d9a0')}},
  vertexShader:`attribute float aS;attribute float aP;uniform float t,dpr;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=aS*dpr*(11./-mv.z);vA=.35+.65*pow(.5+.5*sin(t*1.3+aP*3.),3.);vA*=smoothstep(16.,9.,-mv.z);gl_Position=projectionMatrix*mv;}`,
  fragmentShader:`precision mediump float;uniform vec3 col;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.0,d);gl_FragColor=vec4(col,a*a*vA*.85);}`});
 const dust=new Points(pg,dustMat);dust.frustumCulled=false;scene.add(dust);
@@ -104,10 +104,10 @@ const UPV=new Vector3(0,1,0),tv=new Vector3();let phys=0,tt=0;let last=performan
 function kick(){if(!running&&!document.hidden){running=true;last=performance.now();requestAnimationFrame(loop)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 addEventListener('scroll',kick,{passive:true});
-function setDPR(d){DPR=d;[R,RH].forEach(r=>{r.setPixelRatio(d);r.setSize(W,H,false)});RS.setPixelRatio(d);RS.setSize(SPX,SPX,false);allMats.forEach(m=>m.uniforms.dpr.value=d);dustMat.uniforms.dpr.value=d}
+function setDPR(d){DPR=d;RH.setPixelRatio(d);RH.setSize(W,H,false);allMats.forEach(m=>m.uniforms.dpr.value=d)}
 function loop(now){if(document.hidden){running=false;return}
  const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;t+=dt;
- if(raw<.2){acc+=raw;fr++;if(fr===45){const avg=acc/fr;acc=0;fr=0;if(avg>.026&&DPR>1){if(++slowRuns>=2){setDPR(Math.max(1,DPR-.25));slowRuns=0}}else slowRuns=0}}
+ if(raw<.2){acc+=raw;fr++;if(fr===45){const avg=acc/fr;acc=0;fr=0;if(avg>.026&&DPR>1.25){if(++slowRuns>=2){setDPR(Math.max(1.25,DPR-.25));slowRuns=0}}else slowRuns=0}}
  const sy=SY();
  hang.visible=sy<heroH*1.05;
  if(hang.visible){const top=visH/2+.05;
