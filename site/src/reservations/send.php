@@ -107,4 +107,28 @@ $headers = [
     'Content-Transfer-Encoding: 8bit',
 ];
 $ok = @mail(implode(', ', (array)$config['to']), '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers), '-f' . $config['from']);
+
+/* ---- confirmation to the guest (Contact Form 7 used to send one too) ---- */
+if ($ok && ($config['guest_copy'] ?? true)) {
+    $guestBody = "Dear {$d['name']},\n\n"
+        . "Thank you for your reservation request at Fashionista Café. We have received the details below, "
+        . "and our team will contact you shortly to confirm your table.\n\n"
+        . "Guests:  {$d['guests']}\n"
+        . "Date:    {$dateNice}\n"
+        . "Time:    {$d['time']}\n"
+        . ($d['notes'] !== '' ? "Notes:   {$d['notes']}\n" : '')
+        . "\nShould you wish to change anything, simply reply to this email or call us at 096 540 1488.\n\n"
+        . "We look forward to welcoming you.\n\n"
+        . "Fashionista Café\n22B Phung Khac Khoan, Sai Gon Ward, Ho Chi Minh City\n096 540 1488 · fashionistacafe.com\n";
+    $replyTo = (array)$config['to'];
+    $guestHeaders = [
+        'From: Fashionista Café <' . $config['from'] . '>',
+        'Reply-To: ' . ($config['guest_reply_to'] ?? end($replyTo)),
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: 8bit',
+    ];
+    $guestSubject = ($config['guest_subject'] ?? 'Your reservation request at Fashionista Café');
+    @mail($d['email'], '=?UTF-8?B?' . base64_encode($guestSubject) . '?=', $guestBody, implode("\r\n", $guestHeaders), '-f' . $config['from']);
+}
 out($ok ? 'sent' : 'failed');
