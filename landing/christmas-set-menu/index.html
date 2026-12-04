@@ -290,7 +290,7 @@ footer p{margin:4px 0}
     <p class="lead">A table under the eaves of a French villa, held quietly for your evening. Reserve on our website, or send us a message and we will reply in person.</p>
     <div class="cta">
       <a class="btn" href="https://fashionistacafe.com/reservations/">Reserve online</a>
-      <a class="btn o" href="https://m.me/fashionistacafe.official">Message us</a>
+      <a class="btn o msg" href="https://m.me/100088274362355" rel="noopener">Message us</a>
     </div>
     <div class="facts">
       <div><h3>Address</h3><p>22B Phùng Khắc Khoan<br>Sài Gòn Ward, Hồ Chí Minh City</p></div>
@@ -308,7 +308,7 @@ footer p{margin:4px 0}
 </footer>
 <div class="bar" id="bar">
   <a class="btn" href="https://fashionistacafe.com/reservations/">Reserve online</a>
-  <a class="btn o" href="https://m.me/fashionistacafe.official">Message us</a>
+  <a class="btn o msg" href="https://m.me/100088274362355" rel="noopener">Message us</a>
 </div>
 
 <script>
@@ -340,6 +340,9 @@ document.getElementById('courses').addEventListener('click',e=>{const li=e.targe
  card.querySelectorAll('.holly').forEach(h=>{const sw=e=>{h.classList.remove('sway');void h.offsetWidth;h.classList.add('sway');if(e&&e.clientX!=null&&e.type==='click')window.FC.burstAt&&window.FC.burstAt(e.clientX,e.clientY,16)};h.addEventListener('click',sw);h.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')sw(e)})});}
 
 }
+
+/* Messenger: open the app directly on phones (in-app browsers like Instagram block universal links), fall back to m.me */
+document.querySelectorAll('a.msg').forEach(a=>a.addEventListener('click',e=>{if(!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent))return;e.preventDefault();let gone=false;const v=()=>{if(document.hidden)gone=true};document.addEventListener('visibilitychange',v);location.href='fb-messenger://user-thread/100088274362355';setTimeout(()=>{document.removeEventListener('visibilitychange',v);if(!gone&&!document.hidden)location.href=a.href},1600)}));
 </script>
 <script src="app.js?v=4" defer></script>
 
