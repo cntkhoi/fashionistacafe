@@ -9,3 +9,4 @@
 - v4 (2026-12-04): Khôi: it is a SIX-course menu. Canapés + Amuse Bouche (to begin) and Petit Fours (to close) are complimentary, not numbered courses. Numbering I-VI; copy says six courses.
 - v5: removed the 'With our compliments' line (Khôi).
 - v6: Khôi's screen recording: pulling down at the top (iOS bounce) made ropes start below the frame top. Fix: overscroll-behavior none + scroll offset clamped to [0, max].
+- v7: removed 'Touch the ornaments' hint (Khôi). Closing star: smaller gap above (menu bottom 48px, visit top 8px), star sized to its 160px slot, slot re-measured with ResizeObserver; star faces front with a gentle sway, tap spins it and it settles back.

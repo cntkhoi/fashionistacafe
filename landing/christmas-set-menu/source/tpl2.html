@@ -38,8 +38,6 @@ h1{margin:0;font-weight:500;line-height:1}
 .at{font-style:italic;font-size:clamp(20px,2.4vw,26px);color:#d9cdb6;margin:18px 0 0}
 .at b{font-style:normal;font-weight:500;color:var(--gold2);letter-spacing:.04em}
 .when{margin:6px 0 0;font-size:16px;color:var(--mute)}
-.hint{position:absolute;left:0;right:0;bottom:calc(max(9svh,64px) - 44px);text-align:center;font-style:italic;font-size:14px;color:rgba(217,184,120,.7);pointer-events:none;transition:opacity .8s}
-.hero.touched .hint{opacity:0}
 .fade{opacity:0;transform:translateY(14px);animation:up 1.4s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes up{to{opacity:1;transform:none}}
 /* sections */
@@ -71,7 +69,7 @@ li.c.lit .d{animation:sheen 1.6s ease forwards}
 .pu{font-style:italic;color:#d9cdb6;font-size:19px}
 .pn{margin-top:14px!important;font-size:14px;color:var(--mute)}
 .visit{text-align:center}
-.slot{height:170px;width:170px;margin:0 auto 6px;touch-action:pan-y;cursor:pointer}
+.slot{height:160px;width:160px;margin:0 auto 30px;touch-action:pan-y;cursor:pointer}
 .visit h2{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(50px,8vw,76px);line-height:1.1;margin:0;color:var(--gold2)}
 .visit .lead{margin-top:10px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 0}
@@ -107,14 +105,13 @@ footer p{margin:4px 0}
       <p class="at fade" style="animation-delay:1.6s">at <b>Fashionista Café</b></p>
       <p class="when fade" style="animation-delay:1.9s">Six courses, served throughout December</p>
     </div>
-    <p class="hint fade" style="animation-delay:2.8s">Touch the ornaments</p>
   </div>
 
   <section class="in">
     <p class="lead">In December the old villa keeps a slower hour. The candles are lit before the first guest arrives, and the kitchen prepares <em>six courses</em> to be served one at a time, each given the room it needs before the next one comes to the table.</p>
   </section>
 
-  <section class="in menu" id="menu" style="padding-top:0">
+  <section class="in menu" id="menu" style="padding-top:0;padding-bottom:48px">
     <div class="rule"><span class="star"></span></div>
     <h2>The Menu</h2>
     <p class="sub">Christmas 2026</p>
@@ -127,7 +124,7 @@ footer p{margin:4px 0}
     </div>
   </section>
 
-  <section class="in visit" id="visit">
+  <section class="in visit" id="visit" style="padding-top:8px">
     <div class="slot" id="slot" aria-hidden="true"></div>
     <h2>Merry Christmas</h2>
     <p class="lead">A table under the eaves of a French villa, held quietly for your evening. Reserve on our website, or send us a message and we will reply in person.</p>

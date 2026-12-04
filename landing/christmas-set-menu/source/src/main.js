@@ -51,7 +51,7 @@ let unit=1,wide=false,big=null;
 function disposeObj(o){o.traverse(n=>{if(n.geometry)n.geometry.dispose()})}
 function build(){ORN.forEach(o=>{hang.remove(o.obj,o.line);disposeObj(o.obj);o.line.geometry.dispose()});ORN.length=0;
  (wide?BASE.concat(WIDE):BASE).forEach(c=>add(c.make(unit),c));
- if(big){scene.remove(big.obj);disposeObj(big.obj)}big=star(.55*Math.min(unit,1.1));big.rot=0;big.spin=0;big.flash=0;scene.add(big.obj)}
+ if(big){scene.remove(big.obj);disposeObj(big.obj)}big=star(Math.max(.2,slot.offsetHeight*.4/ppw));big.rot=0;big.spin=0;big.flash=0;scene.add(big.obj)}
 // stable viewport: phone URL bars change innerHeight while scrolling; only width changes rebuild
 const slot=document.getElementById('slot'),heroEl=document.getElementById('hero');
 let slotY=0,heroH=0,fitK=1;const lockEl=heroEl.querySelector('.lock');
@@ -64,7 +64,7 @@ function resize(force){const nw=innerWidth,nh=Math.max(innerHeight,document.docu
  const nu=Math.min(visW/3.1,visH/4.6),nwide=cam.aspect>1.15;
  if(force||Math.abs(nu-unit)>.05||nwide!==wide){unit=nu;wide=nwide;build()}measure()}
 let rzT=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>resize(false),150)});
-resize(true);if(document.fonts)document.fonts.ready.then(measure);addEventListener('load',measure);
+resize(true);if(document.fonts)document.fonts.ready.then(measure);addEventListener('load',measure);if(window.ResizeObserver){const ro=new ResizeObserver(()=>measure());ro.observe(document.body)}
 // gold dust
 const NP=MOBILE?110:260,pg=new BufferGeometry(),pp=new Float32Array(NP*3),ps=new Float32Array(NP),pph=new Float32Array(NP),pv=[];
 for(let i=0;i<NP;i++){pp[i*3]=(Math.random()-.5)*visW*1.6;pp[i*3+1]=(Math.random()-.5)*visH*1.3;pp[i*3+2]=-4+Math.random()*7;ps[i]=1.5+Math.random()*3.2;pph[i]=Math.random()*6.28;pv.push({vy:.08+Math.random()*.22,vx:0,vy2:0,sw:.1+Math.random()*.3})}
@@ -139,7 +139,7 @@ function loop(now){if(document.hidden){running=false;return}
  // big star tracks the slot from cached document offset (no layout reads per frame)
  const scy=slotY-sy,vis=scy>-150&&scy<H+150;big.obj.visible=vis;
  if(vis){const p=toWorld(W/2,scy);big.obj.position.set(p.x,p.y,0);big.cx=p.x;big.cy=p.y;
-  big.spin*=1-1.5*dt;big.rot+=(reduce?0:.5+big.spin)*dt;big.obj.rotation.set(Math.sin(t*.6)*.12,big.rot+sy*.002,Math.sin(t*.4)*.06);
+  big.spin*=1-1.2*dt;big.rot+=big.spin*dt;if(Math.abs(big.spin)<.6){const tgt=Math.round(big.rot/Math.PI)*Math.PI;big.rot+=(tgt-big.rot)*Math.min(1,dt*2.5)}big.obj.rotation.set(Math.sin(t*.6)*.12,big.rot+(reduce?0:Math.sin(t*.5)*.45),Math.sin(t*.4)*.06);
   if(big.flash>.001){big.flash*=1-3*dt;big.mats[0].uniforms.flash.value=big.flash}}
  if(!reduce){for(let i=0;i<NP;i++){const v=pv[i];let x=pp[i*3],y=pp[i*3+1];const ddx=x-px,ddy=y-py,dd=ddx*ddx+ddy*ddy;
   if(dd<.6){const f=(.6-dd)*3;v.vx+=ddx*f*dt*4;v.vy2+=ddy*f*dt*4}
