@@ -189,25 +189,30 @@ section{padding-block:clamp(64px,10vw,120px)}
 .rule::before,.rule::after{content:"";height:1px;width:min(26vw,160px);background:linear-gradient(90deg,transparent,var(--gold))}
 .rule::after{transform:scaleX(-1)}
 .menu{text-align:center}
-.menu h2{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(56px,9vw,88px);line-height:1.1;margin:0;color:var(--gold2)}
-.menu .sub{margin:2px 0 34px;font-size:15px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--mute)}
-ol{list-style:none;margin:0 auto;padding:0;max-width:640px}
-li.c{position:relative;padding:20px 12px 22px;cursor:pointer;border-radius:2px;transition:background .6s;-webkit-tap-highlight-color:transparent}
-li.c:hover{background:rgba(217,184,120,.04)}
-.g .d{font-size:clamp(20px,2.6vw,24px)}
-.g .amp{font-style:italic;color:var(--mute)}
-.gn{display:block;margin-top:4px;font-style:italic;font-size:16px;color:var(--gold)}
-.n{display:block;font-style:italic;font-size:15px;color:var(--gold);letter-spacing:.08em;margin-bottom:4px}
-.d{display:block;font-size:clamp(23px,3vw,28px);line-height:1.25;color:var(--ink);background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,#fff1cf 50%,var(--ink) 60%,var(--ink) 100%) no-repeat;background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
-li.c.lit .d{animation:sheen 1.6s ease forwards}
-@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
-.a{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;margin-top:6px;font-size:18px;color:var(--mute)}
-.a s{text-decoration:none;width:8px;height:8px;background:var(--gold);opacity:.75;clip-path:path('M4 0C4.3 3.1 4.9 3.7 8 4C4.9 4.3 4.3 4.9 4 8C3.7 4.9 3.1 4.3 0 4C3.1 3.7 3.7 3.1 4 0Z')}
-.price{margin-top:40px}
-.price p{margin:0}
-.pv{font-size:clamp(34px,5vw,46px);font-weight:500;color:var(--gold2);letter-spacing:.02em;white-space:nowrap}
-.pu{font-style:italic;color:#d9cdb6;font-size:19px}
-.pn{margin-top:14px!important;font-size:14px;color:var(--mute)}
+.cardwrap{perspective:1400px;padding:8px 0}
+.card{position:relative;width:min(100%,500px);margin:0 auto;aspect-ratio:104/164;container-type:inline-size;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(0 18px 30px rgba(14,1,4,.5))}
+.lace{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
+.panel{position:absolute;left:14.6%;right:14.6%;top:10.4%;bottom:10.4%;background:#f3ebdf;box-shadow:inset 0 0 0 1px rgba(150,110,70,.08),inset 0 0 40px rgba(170,130,80,.12)}
+.sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(38% 26% at var(--sx,30%) var(--sy,20%),rgba(255,250,236,.55),rgba(255,250,236,0) 70%);opacity:var(--so,0);transition:opacity .5s;mix-blend-mode:normal}
+.txt{position:absolute;left:16.4%;right:16.4%;top:13%;bottom:12.2%;display:flex;flex-direction:column;align-items:center;color:#7a1a1e;font-family:'EB Garamond',Georgia,serif}
+.k1{margin:0;font-weight:400;font-size:7.2cqw;letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;line-height:1;color:#7a1a1e}
+.k2{margin:-1.4cqw 0 0;font-family:'Pinyon Script',cursive;font-size:13.5cqw;line-height:1;color:#7a1a1e}
+.pp{margin:1.6cqw 0 0;font-size:2.9cqw;letter-spacing:.22em;color:#8d7148;white-space:nowrap}
+.orn{width:30%;height:auto;flex:none;margin:3.2cqw 0 3.4cqw;overflow:visible}
+.orn line,.orn path{stroke:#b89a6a;stroke-width:.35;fill:none}.orn circle{fill:#b89a6a}
+ol#courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-evenly;flex:1;width:100%}
+li.c{font-size:3.55cqw;line-height:1.28;color:#5e1216;font-weight:500;text-wrap:balance;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .5s;padding:.4cqw 0}
+li.c i{display:inline-block;width:.5em;height:.5em;margin:0 .28em;vertical-align:.04em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%23a8875a' d='M5 0C5.4 3.6 6.4 4.6 10 5C6.4 5.4 5.4 6.4 5 10C4.6 6.4 3.6 5.4 0 5C3.6 4.6 4.6 3.6 5 0Z'/%3E%3C/svg%3E") center/contain no-repeat}
+li.c .w{white-space:nowrap}
+li.c .w.nl i{visibility:hidden}
+li.c b.n{font-weight:500;font-size:.74em;letter-spacing:.08em;color:#a8875a;margin-right:.55em;vertical-align:.06em}
+li.c.lit{animation:glow 1.4s ease}
+@keyframes glow{0%{color:#5e1216}30%{color:#b08443}100%{color:#5e1216}}
+.fine{margin:0;font-size:max(9px,2.05cqw);font-style:italic;color:#7a5a46;line-height:1.35}
+.holly{position:absolute;left:var(--x);top:var(--y);width:31%;margin:-15.5% 0 0 -15.5%;transform:rotate(var(--r)) scaleX(var(--f));transform-origin:50% 50%;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.holly.sway{animation:sway 1.3s cubic-bezier(.3,.6,.3,1)}
+@keyframes sway{0%{transform:rotate(var(--r)) scaleX(var(--f))}18%{transform:rotate(calc(var(--r) + 9deg)) scaleX(var(--f)) scale(1.05)}40%{transform:rotate(calc(var(--r) - 6deg)) scaleX(var(--f))}62%{transform:rotate(calc(var(--r) + 3deg)) scaleX(var(--f))}100%{transform:rotate(var(--r)) scaleX(var(--f))}}
+@media(prefers-reduced-motion:reduce){.holly.sway,li.c.lit{animation:none}}
 .visit{text-align:center}
 .slot{position:relative;height:160px;width:160px;margin:0 auto 30px;touch-action:pan-y;cursor:pointer}
 .visit h2{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(50px,8vw,76px);line-height:1.1;margin:0;color:var(--gold2)}
@@ -254,16 +259,26 @@ footer p{margin:4px 0}
     <p class="lead">In December the old villa keeps a slower hour. The candles are lit before the first guest arrives, and the kitchen prepares <em>six courses</em> to be served one at a time, each given the room it needs before the next one comes to the table.</p>
   </section>
 
-  <section class="in menu" id="menu" style="padding-top:0;padding-bottom:48px">
-    <div class="rule"><span class="star"></span></div>
-    <h2>The Menu</h2>
-    <p class="sub">Christmas 2026</p>
-    <ol id="courses"></ol>
-    <div class="price">
-      <div class="rule"><span class="star"></span></div>
-      <p class="pv" style="margin-top:22px">2.400.000++ VND</p>
-      <p class="pu">per guest</p>
-      <p class="pn">All prices exclude 8% VAT and 5% service charge.</p>
+  <section class="in menu" id="menu" style="padding-top:8px;padding-bottom:56px">
+    <div class="cardwrap" id="cardwrap">
+      <div class="card" id="card">
+        <div class="panel"></div>
+        <img class="lace" src="lace.webp?v=1" alt="" width="1040" height="1640" decoding="async" loading="lazy">
+        <div class="sheen" id="sheen"></div>
+        <div class="txt">
+          <h2 class="k1">Christmas</h2>
+          <p class="k2" aria-hidden="true">Menu</p>
+          <p class="pp">2.400++ / pax</p>
+          <svg class="orn" viewBox="0 0 60 6" aria-hidden="true"><line x1="2" y1="3" x2="25" y2="3"/><line x1="35" y1="3" x2="58" y2="3"/><path d="M30 .6 L32.4 3 L30 5.4 L27.6 3 Z"/><circle cx="30" cy="3" r=".7"/></svg>
+          <ol id="courses"></ol>
+          <svg class="orn" viewBox="0 0 60 6" aria-hidden="true"><line x1="2" y1="3" x2="25" y2="3"/><line x1="35" y1="3" x2="58" y2="3"/><path d="M30 .6 L32.4 3 L30 5.4 L27.6 3 Z"/><circle cx="30" cy="3" r=".7"/></svg>
+          <p class="fine">All prices are quoted in 1,000 VND and exclude 8% VAT &amp; 5% service charge</p>
+        </div>
+        <img class="holly" style="--x:8.2%;--y:5.2%;--r:-10deg;--f:1" src="holly.webp?v=1" alt="">
+        <img class="holly" style="--x:91.8%;--y:5.2%;--r:10deg;--f:-1" src="holly.webp?v=1" alt="">
+        <img class="holly" style="--x:8.2%;--y:94.8%;--r:15deg;--f:1" src="holly.webp?v=1" alt="">
+        <img class="holly" style="--x:91.8%;--y:94.8%;--r:-15deg;--f:-1" src="holly.webp?v=1" alt="">
+      </div>
     </div>
   </section>
 
@@ -296,17 +311,12 @@ footer p{margin:4px 0}
 
 <script>
 {
-const COURSES=[
- ["Yellowtail Amberjack","Basil Sorbet","Salsa"],
- ["Tiger Prawn Mousse","Zucchini","Sugar Snap Peas"],
- ["Jelly Noodle","Hokkaido Scallops","Caviar","Soup"],
- ["Guinea Fowl","Mousse","Custard"],
- ["Sendai Wagyu","Corn","Café de Paris"],
- ["Ben Tre Chocolate Brownie"]];
-const RN=["I","II","III","IV","V","VI"];
-const li=(n,c)=>`<li class="c"><span class="n">${n}</span><span class="d">${c[0]}</span>${c.length>1?`<span class="a">${c.slice(1).map(x=>`<s></s><span>${x}</span>`).join('')}<s></s></span>`:''}</li>`;
-const gift=(label,items)=>`<li class="c g"><span class="n">${label}</span><span class="d">${items.join('<i class="amp"> &amp; </i>')}</span></li>`;
-document.getElementById('courses').innerHTML=gift('To begin',['Canapés','Amuse Bouche'])+COURSES.map((c,i)=>li(RN[i],c)).join('')+gift('To close',['Petit Fours']);
+const LINES=[["Canapés"],["Amuse Bouche"],["Yellowtail Amberjack","Basil Sorbet","Salsa"],["Tiger Prawn Mousse","Zucchini","Sugar Snap Peas"],["Jelly Noodle","Hokkaido Scallops","Caviar","Soup"],["Guinea Fowl","Mousse","Custard"],["Sendai Wagyu","Corn","Café de Paris"],["Ben Tre Chocolate Brownie"],["Petit Fours"]];
+const RN=["","","I","II","III","IV","V","VI",""];
+const OL=document.getElementById('courses');
+OL.innerHTML=LINES.map((c,k)=>`<li class="c"><span class="w">${RN[k]?`<b class="n">${RN[k]}</b>`:''}${c[0]}</span>${c.slice(1).map(x=>` <span class="w"><i aria-hidden="true"></i>${x}</span>`).join('')}</li>`).join('');
+const nl=()=>OL.querySelectorAll('li.c').forEach(li=>{const w=li.querySelectorAll('.w');w.forEach(e=>e.classList.remove('nl'));const tops=[...w].map(e=>e.offsetTop);w.forEach((e,j)=>{if(j&&tops[j]>tops[j-1]+2)e.classList.add('nl')})});
+nl();let nlw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==nlw){nlw=innerWidth;nl()}});document.fonts&&document.fonts.ready.then(nl);
 // sticky bar after hero
 const bar=document.getElementById('bar'),hero=document.getElementById('hero');
 const io=new IntersectionObserver(e=>{bar.classList.toggle('on',!e[0].isIntersecting)},{threshold:.05});io.observe(hero);
@@ -314,7 +324,19 @@ const io=new IntersectionObserver(e=>{bar.classList.toggle('on',!e[0].isIntersec
 const xm=document.getElementById('xmas');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce){const sweep=()=>{const t0=performance.now();const f=t=>{const k=(t-t0)/1600;if(k>=1){xm.style.setProperty('--sh','-30%');return}xm.style.setProperty('--sh',(-30+k*160)+'%');requestAnimationFrame(f)};requestAnimationFrame(f)};setTimeout(()=>{sweep();setInterval(()=>{if(!document.hidden&&scrollY<innerHeight)sweep()},7000)},2600)}
 window.FC=window.FC||{};
-document.getElementById('courses').addEventListener('click',e=>{const li=e.target.closest('li.c');if(!li)return;li.classList.remove('lit');void li.offsetWidth;li.classList.add('lit');window.FC.burstAt&&window.FC.burstAt(e.clientX,e.clientY,26)});
+document.getElementById('courses').addEventListener('click',e=>{const li=e.target.closest('li.c');if(!li)return;li.classList.remove('lit');void li.offsetWidth;li.classList.add('lit');window.FC.burstAt&&window.FC.burstAt(e.clientX,e.clientY,18)});
+// the card: tilts toward the hand like a menu held under candlelight; holly sways when touched
+{const card=document.getElementById('card'),wrap=document.getElementById('cardwrap');let tx=0,ty=0,cx=0,cy=0,lx=30,ly=20,raf=0,hover=false;
+ const go=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;card.style.transform=`rotateX(${cy.toFixed(3)}deg) rotateY(${cx.toFixed(3)}deg)`;card.style.setProperty('--sx',lx.toFixed(1)+'%');card.style.setProperty('--sy',ly.toFixed(1)+'%');if(Math.abs(tx-cx)>.01||Math.abs(ty-cy)>.01)raf=requestAnimationFrame(go);else raf=0};
+ const kick=()=>{if(!raf&&!reduce)raf=requestAnimationFrame(go)};
+ const aim=(x,y,amt)=>{const r=card.getBoundingClientRect(),u=(x-r.left)/r.width,v=(y-r.top)/r.height;tx=(u-.5)*amt*1.2;ty=-(v-.5)*amt;lx=u*100;ly=v*100;kick()};
+ card.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){hover=true;card.style.setProperty('--so',1);aim(e.clientX,e.clientY,9)}});
+ card.addEventListener('pointerleave',()=>{hover=false;tx=ty=0;card.style.setProperty('--so',0);kick()});
+ card.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){card.style.setProperty('--so',.8);aim(e.clientX,e.clientY,7);setTimeout(()=>{tx=ty=0;card.style.setProperty('--so',0);kick()},700)}},{passive:true});
+ // on phones, scrolling tips the card a little so the light slides across the lace
+ addEventListener('scroll',()=>{if(hover||reduce)return;const r=card.getBoundingClientRect(),v=(r.top+r.height/2)/innerHeight;if(v<-.3||v>1.3)return;ty=(v-.5)*-5;lx=50;ly=10+v*70;card.style.setProperty('--so',Math.max(0,.5-Math.abs(v-.5))*.9);kick()},{passive:true});
+ card.querySelectorAll('.holly').forEach(h=>{const sw=e=>{h.classList.remove('sway');void h.offsetWidth;h.classList.add('sway');if(e&&e.clientX!=null&&e.type==='click')window.FC.burstAt&&window.FC.burstAt(e.clientX,e.clientY,16)};h.addEventListener('click',sw);h.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')sw(e)})});}
+
 }
 </script>
 <script src="app.js?v=4" defer></script>

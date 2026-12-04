@@ -1,0 +1,20 @@
+<!doctype html><html><head><style>html,body{margin:0;background:transparent}#decos{position:relative;width:480px;height:480px}svg.deco{position:absolute;overflow:visible;width:1px;height:1px}</style></head><body><div id="decos"></div><script>const NS='http://www.w3.org/2000/svg';function leafPath(len,wid,spikes){ // leaf along +x from 0 to len
+  let top=[],bot=[];
+  for(let i=0;i<=spikes*2;i++){const t=i/(spikes*2);const w=Math.sin(Math.PI*t)*wid*(i%2?0.72:1.0);top.push([t*len,-w]);bot.push([t*len,w]);}
+  let d=`M0 0 `;top.forEach(([x,y],i)=>{if(i>0)d+=`Q ${x-len/(spikes*4)} ${y*0.6} ${x} ${y} `});
+  d+=`L ${len} 0 `;bot.reverse().forEach(([x,y],i)=>{if(i>0)d+=`Q ${x+len/(spikes*4)} ${y*0.6} ${x} ${y} `});
+  return d+'Z';
+}
+function holly(x,y,scale,rot,flip){
+  const s=document.createElementNS(NS,'svg');s.setAttribute('class','deco');s.setAttribute('width',10);s.setAttribute('height',10);
+  s.style.left=x+'mm';s.style.top=y+'mm';
+  const g=`<defs><radialGradient id="b${x}" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#e2554f"/><stop offset=".55" stop-color="#a8191f"/><stop offset="1" stop-color="#5e0a0e"/></radialGradient>
+  <linearGradient id="l${x}" x1="0" x2="1"><stop offset="0" stop-color="#1f4a2c"/><stop offset="1" stop-color="#3f6b3f"/></linearGradient>
+  <filter id="sh${x}" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="1.5" dy="2.5" stdDeviation="2.2" flood-color="#2a1a10" flood-opacity=".45"/></filter></defs>`;
+  const leaf=(a)=>`<g transform="rotate(${a})"><path d="${leafPath(78,20,4)}" fill="url(#l${x})" stroke="#163a22" stroke-width="1"/><path d="M4 0 L74 0" stroke="#7fa071" stroke-width="1.4" opacity=".8"/></g>`;
+  const berry=(bx,by,r)=>`<circle cx="${bx}" cy="${by}" r="${r}" fill="url(#b${x})"/><circle cx="${bx-r*.35}" cy="${by-r*.4}" r="${r*.22}" fill="#fff" opacity=".55"/>`;
+  s.innerHTML=g+`<g filter="url(#sh${x})" transform="rotate(${rot}) scale(${flip?-scale:scale},${scale})">${leaf(-35)}${leaf(25)}${leaf(150)}${berry(-4,-6,10)}${berry(10,6,9.5)}${berry(-10,10,9)}</g>`;
+  document.getElementById('decos').appendChild(s);
+}
+
+holly(0,0,1,0,false);const s=document.querySelector('svg.deco');s.style.left='240px';s.style.top='240px';s.querySelector('g[filter]').setAttribute('transform','scale(2.2)');</script></body></html>

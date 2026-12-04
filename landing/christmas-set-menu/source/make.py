@@ -1,10 +1,12 @@
 import os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 s=open('../tpl2.html').read()
+import base64 as _b
+LACE=_b.b64encode(open('../../lace/lace.webp','rb').read()).decode();HOLLY=_b.b64encode(open('../../lace/holly.webp','rb').read()).decode()
 s=s.replace('__LOGO__',open('../logo.b64').read()).replace('__LOGOFULL__',open('../logofull.b64').read()).replace('__GRAIN__',open('grain.b64').read())
 app=open('app.js').read()
 # artifact version: google fonts link already in tpl, app inline
-open('../christmas-dinner.html','w').write(s.replace('__APP__','<script>'+app.replace('</script','<\\/script')+'</script>'))
+open('../christmas-dinner.html','w').write(s.replace('__LACE__','data:image/webp;base64,'+LACE).replace('__HOLLY__','data:image/webp;base64,'+HOLLY).replace('__APP__','<script>'+app.replace('</script','<\\/script')+'</script>'))
 # site version
 head_old=s[:s.index('<style>')]
 fonts=open('fonts.css').read()
@@ -31,9 +33,9 @@ head='''<!doctype html>
 <link rel="preload" href="app.js?v=4" as="script">
 <style>
 '''+fonts+'\n</style>\n'
-body=s[s.index('<style>'):].replace('data:image/png;base64,'+open('grain.b64').read(),'grain.png')
+body=s.replace('__LACE__','lace.webp?v=1').replace('__HOLLY__','holly.webp?v=1')[s.index('<style>'):].replace('data:image/png;base64,'+open('grain.b64').read(),'grain.png')
 body=body.replace('__APP__','<script src="app.js?v=4" defer></script>')
 os.makedirs('site',exist_ok=True)
 open('site/index.html','w').write(head+'</head>\n<body>\n'.join([''])+body.replace('<style>','<style>',1).replace('</style>','</style>\n</head>\n<body>',1)+'\n</body>\n</html>\n')
-import shutil,base64;shutil.copy('app.js','site/app.js');open('site/grain.png','wb').write(base64.b64decode(open('grain.b64').read()))
+import shutil,base64;shutil.copy('app.js','site/app.js');shutil.copy('../../lace/lace.webp','site/lace.webp');shutil.copy('../../lace/holly.webp','site/holly.webp');open('site/grain.png','wb').write(base64.b64decode(open('grain.b64').read()))
 print(os.path.getsize('../christmas-dinner.html'),os.path.getsize('site/index.html'))
