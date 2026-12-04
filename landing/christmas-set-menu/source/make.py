@@ -31,9 +31,9 @@ head='''<!doctype html>
 <link rel="preload" href="app.js?v=2" as="script">
 <style>
 '''+fonts+'\n</style>\n'
-body=s[s.index('<style>'):]
+body=s[s.index('<style>'):].replace('data:image/png;base64,'+open('grain.b64').read(),'grain.png')
 body=body.replace('__APP__','<script src="app.js?v=2" defer></script>')
 os.makedirs('site',exist_ok=True)
 open('site/index.html','w').write(head+'</head>\n<body>\n'.join([''])+body.replace('<style>','<style>',1).replace('</style>','</style>\n</head>\n<body>',1)+'\n</body>\n</html>\n')
-import shutil;shutil.copy('app.js','site/app.js')
+import shutil,base64;shutil.copy('app.js','site/app.js');open('site/grain.png','wb').write(base64.b64decode(open('grain.b64').read()))
 print(os.path.getsize('../christmas-dinner.html'),os.path.getsize('site/index.html'))
