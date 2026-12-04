@@ -184,6 +184,8 @@ h1{margin:0;font-weight:500;line-height:1}
 section{padding-block:clamp(64px,10vw,120px)}
 .lead{max-width:34em;margin:0 auto;text-align:center;font-size:clamp(19px,2.3vw,23px);line-height:1.6;color:#e8dcc5}
 .lead em{color:var(--gold2)}
+.nw{white-space:nowrap}
+.lead,.visit p,.when{text-wrap:pretty}
 .kick{margin:0 0 18px;text-align:center;font-size:14px;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--gold)}
 .star{display:block;margin:0 auto;width:16px;height:16px;background:var(--gold);clip-path:path('M8 0C8.6 6.2 9.8 7.4 16 8C9.8 8.6 8.6 9.8 8 16C7.4 9.8 6.2 8.6 0 8C6.2 7.4 7.4 6.2 8 0Z')}
 .rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:0 auto}
@@ -203,7 +205,7 @@ li.c:hover{background:rgba(217,184,120,.04)}
 .d{display:block;font-size:clamp(23px,3vw,28px);line-height:1.25;color:var(--ink);background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,#fff1cf 50%,var(--ink) 60%,var(--ink) 100%) no-repeat;background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
 li.c.lit .d{animation:sheen 1.6s ease forwards}
 @keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
-.a{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;margin-top:6px;font-size:18px;color:var(--mute)}
+.a{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px min(12px,2.4vw);margin-top:6px;font-size:min(18px,4.6vw);color:var(--mute)}
 .a s{text-decoration:none;width:8px;height:8px;background:var(--gold);opacity:.75;clip-path:path('M4 0C4.3 3.1 4.9 3.7 8 4C4.9 4.3 4.3 4.9 4 8C3.7 4.9 3.1 4.3 0 4C3.1 3.7 3.7 3.1 4 0Z')}
 .price{margin-top:40px}
 .price p{margin:0}
@@ -248,13 +250,13 @@ footer p{margin:4px 0}
       <p class="inv fade" style="animation-delay:.5s">You are invited to</p>
       <h1><span class="xmas fade" id="xmas" style="animation-delay:.8s">Christmas</span><span class="din fade" style="animation-delay:1.2s">Dinner</span></h1>
       <p class="at fade" style="animation-delay:1.6s">at <b>Fashionista Café</b></p>
-      <p class="when fade" style="animation-delay:1.9s">Six courses, served throughout December</p>
+      <p class="when fade" style="animation-delay:1.9s"><span class="nw">Six courses,</span> <span class="nw">served throughout December</span></p>
     </div>
   </div>
 
   <section class="in">
     <p class="kick">A Season to Remember</p>
-    <p class="lead">Christmas has a way of bringing us closer: to the table, to good food and familiar stories, and to the people who matter most. Inspired by the warmth of the season, our kitchen has prepared a <em>six-course menu</em> for December, bringing together seasonal ingredients and flavors that feel just right for Christmas. We hope you enjoy every moment you spend with us.</p>
+    <p class="lead">Christmas has a way of bringing us closer: to the table, to <span class="nw">good food</span> and <span class="nw">familiar stories,</span> and to <span class="nw">the people who matter most.</span> Inspired by the warmth of the season, our kitchen has prepared a <span class="nw"><em>six-course menu</em></span> for December, bringing together <span class="nw">seasonal ingredients</span> and flavors that feel <span class="nw">just right for Christmas.</span> We hope you enjoy <span class="nw">every moment</span> <span class="nw">you spend with us.</span></p>
   </section>
 
   <section class="in menu" id="menu" style="padding-top:0;padding-bottom:48px">
@@ -273,14 +275,14 @@ footer p{margin:4px 0}
   <section class="in visit" id="visit" style="padding-top:8px">
     <div class="slot" id="slot" aria-hidden="true"><canvas id="gls"></canvas></div>
     <h2>Merry Christmas</h2>
-    <p class="lead">Your table will be set in our old French villa, ready for your evening. You can reserve on our website, or send us a message and our team will reply to you personally.</p>
+    <p class="lead">Your table will be set in <span class="nw">our old French villa,</span> <span class="nw">ready for your evening.</span> You can reserve <span class="nw">on our website,</span> or <span class="nw">send us a message</span> and our team will <span class="nw">reply to you personally.</span></p>
     <div class="cta">
       <a class="btn" href="https://fashionistacafe.com/reservations/">Reserve online</a>
       <a class="btn o msg" href="https://m.me/100088274362355" rel="noopener">Message us</a>
     </div>
     <div class="facts">
-      <div><h3>Address</h3><p>22B Phùng Khắc Khoan<br>Sài Gòn Ward, Hồ Chí Minh City</p></div>
-      <div><h3>Hours</h3><p>Daily, 9:00 to 22:00<br>The Christmas menu is served at dinner</p></div>
+      <div><h3>Address</h3><p><span class="nw">22B Phùng Khắc Khoan</span><br><span class="nw">Sài Gòn Ward,</span> <span class="nw">Hồ Chí Minh City</span></p></div>
+      <div><h3>Hours</h3><p>Daily, <span class="nw">9:00 to 22:00</span><br>The Christmas menu <span class="nw">is served at dinner</span></p></div>
       <div><h3>Contact</h3><p><a href="tel:+84965401488">096 540 1488</a><br><a href="mailto:sales_fashionistacafe@enzo-leo.com" style="overflow-wrap:anywhere">sales_fashionistacafe@enzo-leo.com</a></p></div>
     </div>
   </section>
@@ -324,6 +326,10 @@ document.getElementById('courses').addEventListener('click',e=>{const li=e.targe
 
 /* Messenger: open the app directly on phones (in-app browsers like Instagram block universal links), fall back to m.me */
 document.querySelectorAll('a.msg').forEach(a=>a.addEventListener('click',e=>{if(!/iPhone|iPad|iPod|Android/i.test(navigator.userAgent))return;e.preventDefault();let gone=false;const v=()=>{if(document.hidden)gone=true};document.addEventListener('visibilitychange',v);location.href='fb-messenger://user-thread/100088274362355';setTimeout(()=>{document.removeEventListener('visibilitychange',v);if(!gone&&!document.hidden)location.href=a.href},1600)}));
+
+/* keep short words with the next word so no line ends on "a", "the", "to"... */
+document.querySelectorAll('.lead,.when,.visit p').forEach(el=>{const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())n.data=n.data.replace(/(?<=^|[\s\u00a0])(a|an|the|to|of|and|or|for|in|on|at|by|with|our|your|we|you|is|has|be|will|can)\s+/gi,'$1\u00a0')});
+document.querySelectorAll('.lead,.visit p').forEach(el=>{const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let last=null,n;while(n=tw.nextNode())if(/\S\s+\S/.test(n.data))last=n;if(last)last.data=last.data.replace(/\s+(\S+\s*)$/,'\u00a0$1')});
 </script>
 <script src="../app.js?v=4" defer></script>
 
