@@ -133,7 +133,7 @@ def polish(html):
     html = html.replace('href="/en/reservation">fashionistacafe.com/en/reservation<', 'href="/reservations/">fashionistacafe.com/reservations<')  # dead link on live
     html = re.sub(r'(<h3 class="qodef-m-title">\s*)(À la Carte)(\s*</h3>)', r'\1<span class="fc-nw">\2</span>\3', html)
     html = re.sub(r'<p\b[^>]*>.*?</p>', lambda m: re.sub(r'(?<=\w)—(?=\w)', '—<wbr>', m.group(0)), html, flags=re.S)  # allow a line break after an em dash, never inside a word
-    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/fc/fc.css?v=1" media="all">\n</head>', 1)
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/fc/fc.css?v=2" media="all">\n</head>', 1)
     return html
 
 
@@ -209,8 +209,8 @@ def convert_forms(html):
     """Contact Form 7 block -> new reservation form posting to /reservations/send.php."""
     html, n = re.subn(r'<div class="wpcf7 no-js".*?</form>\s*</div>', lambda m: form_html(), html, flags=re.S)
     if n:
-        html = html.replace('</body>', '<script src="/assets/fc/reserve.js?v=3" defer></script>\n</body>')
-        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/fc/reserve.css?v=3" media="all">\n</head>')
+        html = html.replace('</body>', '<script src="/assets/fc/reserve.js?v=4" defer></script>\n</body>')
+        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/fc/reserve.css?v=4" media="all">\n</head>')
     return html
 
 

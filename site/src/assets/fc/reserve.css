@@ -179,3 +179,39 @@
 @media (max-width: 420px) { .fcr-wrap .fcr .fcr-chips { grid-template-columns: repeat(4, 1fr); } }
 .fcr-hint { display: block; margin-top: 8px; font-size: 13px; color: var(--fcr-mute); letter-spacing: .02em; }
 .fcr-field.is-invalid .fcr-hint { display: none; }
+
+/* ---- 2026-12-05: phone fit (no sideways scroll, ~24px from the screen edge, smaller controls) ---- */
+.fcr-wrap { overflow-x: clip; }
+.fcr-wrap .fcr .fcr-dates { margin: 0; padding: 2px 2px 8px; scroll-padding-inline: 2px; }
+/* inset from the screen edge: the column around the form has different padding per page */
+.fcr-wrap, .qodef-qi-contact-form-7 .fcr-wrap { padding-left: 24px; padding-right: 24px; }
+@media (max-width: 767px) {
+  .home .fcr-wrap, .home .qodef-qi-contact-form-7 .fcr-wrap { padding-left: 24px; padding-right: 24px; }   /* column has 0 */
+  .page-id-4971 .fcr-wrap { padding-left: 14px; padding-right: 14px; }                                      /* column has 10px */
+  .page-id-3816 .qodef-qi-contact-form-7 .fcr-wrap,
+  .page-id-4041 .qodef-qi-contact-form-7 .fcr-wrap { padding-left: 0; padding-right: 0; }                  /* column has ~27px */
+}
+@media (max-width: 480px) {
+  .fcr-wrap .fcr .fcr-head { margin: 0 0 20px; }
+  .fcr-wrap .fcr-title { font-size: 22px; }
+  .fcr-wrap .fcr-num { font-size: 13px; }
+  .fcr-wrap .fcr-step { padding-bottom: 28px; }
+  .fcr-wrap .fcr-step + .fcr-step { padding-top: 28px; }
+  .fcr-wrap .fcr .fcr-field { margin: 0 0 22px; }
+  .fcr-wrap .fcr .fcr-field:last-child, .fcr-wrap .fcr .fcr-grid .fcr-field { margin: 0; }
+  .fcr-wrap .fcr-grid { gap: 22px; }
+  .fcr-wrap .fcr-field > .fcr-label, .fcr-wrap .fcr-label { font-size: 10px; margin-bottom: 8px; }
+  .fcr-wrap .fcr-step-btn { width: 44px; height: 44px; font-size: 20px; }
+  .fcr-wrap .fcr-stepper input[type="number"] { width: 52px; height: 44px; font-size: 18px; }
+  .fcr-wrap .fcr-date { width: 56px; height: 64px; }
+  .fcr-wrap .fcr-date b { font-size: 19px; }
+  .fcr-wrap .fcr-date small, .fcr-wrap .fcr-date i { font-size: 9px; }
+  .fcr-wrap .fcr .fcr-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .fcr-wrap .fcr-chip span { height: 40px; font-size: 14px; padding: 0 2px; }
+  .fcr-wrap .fcr-slots { gap: 14px; }
+  .fcr-wrap .fcr-slot-name { font-size: 10px; }
+  .fcr-wrap .fcr input[type="text"], .fcr-wrap .fcr input[type="tel"], .fcr-wrap .fcr input[type="email"], .fcr-wrap .fcr textarea { font-size: 16px; }
+  .fcr-wrap .fcr .fcr-submit { height: 50px; max-width: none; }
+  .fcr-wrap .fcr-foot { padding-top: 32px; }
+  .fcr-wrap .fcr-note { font-size: 13px; }
+}

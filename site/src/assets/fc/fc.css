@@ -3,3 +3,5 @@
 /* no lonely last word: balance headings and dish names, smarter wrapping in paragraphs */
 h1, h2, h3, h4, h5, h6, .qodef-m-title, .qodef-e-title { text-wrap: balance; }
 p, li, .qodef-m-text, .qodef-m-description, .qodef-e-description { text-wrap: pretty; }
+/* never scroll sideways on phones (clip, not hidden: keeps iOS sticky header working) */
+body { overflow-x: clip; }
