@@ -209,8 +209,8 @@ def convert_forms(html):
     """Contact Form 7 block -> new reservation form posting to /reservations/send.php."""
     html, n = re.subn(r'<div class="wpcf7 no-js".*?</form>\s*</div>', lambda m: form_html(), html, flags=re.S)
     if n:
-        html = html.replace('</body>', '<script src="/assets/fc/reserve.js?v=2" defer></script>\n</body>')
-        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/fc/reserve.css?v=2" media="all">\n</head>')
+        html = html.replace('</body>', '<script src="/assets/fc/reserve.js?v=3" defer></script>\n</body>')
+        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/fc/reserve.css?v=3" media="all">\n</head>')
     return html
 
 
