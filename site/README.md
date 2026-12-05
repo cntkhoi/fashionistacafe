@@ -12,7 +12,7 @@ Static copy of fashionistacafe.com that keeps the current look, built from the l
 
 ## Reservation form
 The form (on Home, À la Carte, Set Menus, Reservations) posts to `/reservations/send.php`.
-Spam protection: hidden honeypot field, minimum 3 s on page, JS token, 5 requests / IP / 10 min.
+Spam protection: hidden honeypot field, minimum 3 s on page, JS token, 8 requests / IP / 10 min.
 Every request is emailed and also saved to `<folder above web root>/fc-reservations/YYYY-MM.csv`.
 Recipients: `<folder above web root>/fc-reserve-config.php` (not in git), e.g.
 `<?php return ['to' => ['sales_fashionistacafe@enzo-leo.com'], 'subject_prefix' => '[Fashionista Café] Reservation'];`

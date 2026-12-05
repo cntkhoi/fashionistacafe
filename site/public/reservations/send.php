@@ -40,11 +40,11 @@ $t    = (int)($_POST['fc_t'] ?? 0);           // ms the visitor spent on the pag
 $js   = (string)($_POST['fc_js'] ?? '');
 if ($hp !== '' || $t < 3000 || strpos($js, 'fc-') !== 0) out('sent'); // pretend success to bots
 
-// at most 5 requests per IP per 10 minutes
+// at most 8 requests per IP per 10 minutes
 $ip   = (string)($_SERVER['REMOTE_ADDR'] ?? '0');
 $rl   = sys_get_temp_dir() . '/fc-reserve-' . hash('sha256', $ip . __FILE__);
 $hits = array_filter(array_map('intval', is_file($rl) ? explode(',', (string)file_get_contents($rl)) : []), fn($x) => $x > time() - 600);
-if (count($hits) >= 5) out('failed', ['reason' => 'rate']);
+if (count($hits) >= 8) out('failed', ['reason' => 'rate']);
 $hits[] = time();
 @file_put_contents($rl, implode(',', $hits), LOCK_EX);
 

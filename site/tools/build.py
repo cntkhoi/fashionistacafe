@@ -137,24 +137,80 @@ def polish(html):
     return html
 
 
+FORM_N = [0]
+
+
+def form_html():
+    """New reservation form (replaces the old Contact Form 7 markup). Field names match send.php."""
+    FORM_N[0] += 1
+    k = 'r%d' % FORM_N[0]
+    slots = [('Morning &amp; lunch', ['09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM']),
+             ('Evening', ['05:00 PM', '06:00 PM', '07:00 PM', '08:00 PM', '09:00 PM'])]
+
+    def h24(t):
+        h, m = int(t[:2]) % 12 + (12 if t.endswith('PM') else 0), t[3:5]
+        return '%02d:%s' % (h, m)
+    groups = ''
+    for name, times in slots:
+        chips = ''.join(
+            '<label class="fcr-chip"><input type="radio" name="time_order" value="%s"><span>%s</span></label>'
+            % (t, h24(t)) for t in times)
+        groups += '<div class="fcr-slot-group"><span class="fcr-slot-name">%s</span><div class="fcr-chips">%s</div></div>' % (name, chips)
+    return f'''<div class="fcr-wrap">
+<form class="fcr" action="/reservations/send.php" method="post" novalidate aria-label="Reservation request">
+  <input type="hidden" name="fc_t" value=""><input type="hidden" name="fc_js" value="">
+  <div class="fcr-hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="fcr-step">
+    <div class="fcr-head"><span class="fcr-num">01</span><span class="fcr-title">Your visit</span></div>
+    <div class="fcr-field">
+      <span class="fcr-label" id="{k}-gl">Guests</span>
+      <div class="fcr-stepper" role="group" aria-labelledby="{k}-gl">
+        <button type="button" class="fcr-step-btn" data-step="-1" aria-label="Fewer guests">&minus;</button>
+        <input type="number" name="quantity_guest" value="2" min="1" max="50" inputmode="numeric" aria-labelledby="{k}-gl">
+        <button type="button" class="fcr-step-btn" data-step="1" aria-label="More guests">+</button>
+      </div>
+    </div>
+    <div class="fcr-field" data-field="date_order">
+      <span class="fcr-label" id="{k}-dl">Date</span>
+      <input type="hidden" name="date_order" value="">
+      <div class="fcr-dates" role="radiogroup" aria-labelledby="{k}-dl"></div>
+      <label class="fcr-other-date">Another date <input type="date" class="fcr-date-pick" aria-label="Choose another date"></label>
+    </div>
+    <div class="fcr-field" data-field="time_order">
+      <span class="fcr-label">Time</span>
+      <div class="fcr-slots" role="radiogroup" aria-label="Time">{groups}</div>
+    </div>
+  </div>
+  <div class="fcr-step">
+    <div class="fcr-head"><span class="fcr-num">02</span><span class="fcr-title">Your details</span></div>
+    <div class="fcr-grid">
+      <div class="fcr-field fcr-span2"><label class="fcr-label" for="{k}-n">Full name</label><input id="{k}-n" type="text" name="customer_name" autocomplete="name" maxlength="120" required></div>
+      <div class="fcr-field"><label class="fcr-label" for="{k}-p">Phone</label><input id="{k}-p" type="tel" name="customer_phone" autocomplete="tel" inputmode="tel" maxlength="30" required></div>
+      <div class="fcr-field"><label class="fcr-label" for="{k}-e">Email</label><input id="{k}-e" type="email" name="customer_email" autocomplete="email" inputmode="email" maxlength="200" required><span class="fcr-hint">We will send your confirmation here.</span></div>
+      <div class="fcr-field fcr-span2"><label class="fcr-label" for="{k}-m">Notes <em>optional</em></label><textarea id="{k}-m" name="ghi_chu" rows="2" maxlength="2000" placeholder="Occasion, allergies, seating"></textarea></div>
+    </div>
+  </div>
+  <div class="fcr-foot">
+    <button type="submit" class="fcr-submit"><span>Request a table</span></button>
+    <p class="fcr-note">We will confirm your table by phone or email. For groups of more than 20, or if you prefer to call: <a href="tel:0965401488" class="fc-nw">096 540 1488</a></p>
+    <p class="fcr-msg" role="status" aria-live="polite"></p>
+  </div>
+</form>
+<div class="fcr-done" hidden tabindex="-1">
+  <span class="fcr-num">&#10003;</span>
+  <p class="fcr-done-title">Thank you</p>
+  <p class="fcr-done-text"></p>
+  <button type="button" class="fcr-again">Make another request</button>
+</div>
+</div>'''
+
+
 def convert_forms(html):
-    """Contact Form 7 -> plain form posting to /reservations/send.php."""
-    def fix(m):
-        f = m.group(0)
-        f = re.sub(r'<form [^>]*class="wpcf7-form[^"]*"[^>]*>',
-                   '<form action="/reservations/send.php" method="post" class="wpcf7-form fc-reserve-form init" aria-label="Reservation form" novalidate="novalidate" data-status="init">', f)
-        f = re.sub(r'<fieldset class="hidden-fields-container">.*?</fieldset>',
-                   '<fieldset class="hidden-fields-container"><input type="hidden" name="fc_t" value=""><input type="hidden" name="fc_js" value=""></fieldset>', f, flags=re.S)
-        # captcha image row -> honeypot (hidden from people, bots fill it)
-        f = re.sub(r'<!-- Captcha -->\s*<div class="qodef-grid-item form-group">.*?</span>\s*</div>\s*</div>',
-                   '<div class="fc-hp" aria-hidden="true" style="position:absolute!important;left:-9999px!important;height:1px;overflow:hidden">'
-                   '<label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>', f, flags=re.S)
-        return f
-    html = re.sub(r'<form [^>]*wpcf7-form.*?</form>', fix, html, flags=re.S)
-    if 'fc-reserve-form' in html:
-        html = html.replace('</body>', '<script src="/assets/fc/reserve.js?v=1" defer></script>\n</body>')
-        # keep CF7's look for messages: small local copy of its CSS
-        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/fc/reserve.css?v=1" media="all">\n</head>')
+    """Contact Form 7 block -> new reservation form posting to /reservations/send.php."""
+    html, n = re.subn(r'<div class="wpcf7 no-js".*?</form>\s*</div>', lambda m: form_html(), html, flags=re.S)
+    if n:
+        html = html.replace('</body>', '<script src="/assets/fc/reserve.js?v=2" defer></script>\n</body>')
+        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/fc/reserve.css?v=2" media="all">\n</head>')
     return html
 
 
