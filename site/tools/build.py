@@ -127,7 +127,10 @@ def strip_wp(html):
 
 
 def polish(html):
-    """Small text fixes: keep short phrases on one line (no lonely last word)."""
+    """Small fixes. Text: keep short phrases on one line (no lonely last word)."""
+    # Home hero (Slider Revolution) has ONE slide but its slideshow restarts every 3 s,
+    # so the hero text fades in again and again. Stop the slideshow on that slide.
+    html = html.replace('"slideshow":{"stop":false,"len":"default"', '"slideshow":{"stop":true,"len":"default"')
     html = html.replace('Fashionista Café. All rights reserved.',
                         '<span class="fc-nw">Fashionista Café.</span> <span class="fc-nw">All rights reserved.</span>')
     html = html.replace('href="/en/reservation">fashionistacafe.com/en/reservation<', 'href="/reservations/">fashionistacafe.com/reservations<')  # dead link on live
