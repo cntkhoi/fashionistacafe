@@ -112,6 +112,10 @@
   .fcr-chips { display: grid; grid-template-columns: repeat(4, 1fr); }
   .fcr-chip span { min-width: 0; padding: 0 4px; font-size: 14px; }
 }
+@media (max-width: 767px) { .fc-rf { padding: 0 20px; } }
+.fc-rf *, .fc-rf *::before, .fc-rf *::after { box-sizing: border-box; }
+.fc-rf [hidden] { display: none !important; }
+.fc-rf__hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
 
 /* errors */
 .fcr-err { display: block; margin-top: 8px; font-size: 13px; color: var(--fcr-err); letter-spacing: .02em; }
@@ -171,6 +175,7 @@
   .qodef-qi-contact-form-7 .fcr-wrap { padding-left: 0; padding-right: 0; }
   .fcr-wrap .qodef-qi-contact-form-7 .fcr .fcr-dates, .qodef-qi-contact-form-7 .fcr-wrap .fcr .fcr-dates { margin: 0; padding-left: 0; padding-right: 0; scroll-padding-inline: 0; }
 }
+.fc-rf__num { font-family: inherit; font-size: 15px; letter-spacing: .12em; color: var(--rf-mute); }
 
 /* 24-hour time chips in two groups */
 .fcr-slot-group { grid-template-columns: 1fr; gap: 10px; }

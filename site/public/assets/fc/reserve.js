@@ -114,6 +114,15 @@
       if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); var inp = first.querySelector('input:not([type=hidden]),textarea'); if (inp && inp.type !== 'radio') setTimeout(function () { inp.focus({ preventScroll: true }); }, 350); }
     }
 
+    function setState(state, text) {
+      form.classList.remove('init', 'submitting', 'sent', 'invalid', 'failed');
+      form.classList.add(state);
+      form.setAttribute('data-status', state);
+      msg.textContent = text || '';
+      msg.hidden = !text;
+    }
+
+    /* ---- submit ---- */
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       msg.textContent = '';
