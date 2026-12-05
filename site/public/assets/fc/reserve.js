@@ -26,7 +26,7 @@
     var dateInput = form.querySelector('[name="date_order"]');
     var datesBox = form.querySelector('.fcr-dates');
     var otherLabel = form.querySelector('.fcr-other-date');
-    var picker = form.querySelector('.fcr-date-pick');
+    var cal = form.querySelector('.fcr-cal');
     var guests = form.querySelector('[name="quantity_guest"]');
     var today = saigonNow(); today.setHours(0, 0, 0, 0);
     var todayIso = iso(today);
@@ -41,8 +41,7 @@
       b.innerHTML = '<i>' + (i === 0 ? 'Today' : DAYS[d.getDay()]) + '</i><b>' + d.getDate() + '</b><small>' + MONTHS[d.getMonth()] + '</small>';
       datesBox.appendChild(b);
     }
-    picker.min = todayIso;
-    var max = new Date(today); max.setFullYear(today.getFullYear() + 1); picker.max = iso(max);
+    var maxIso = (function () { var m = new Date(today); m.setFullYear(today.getFullYear() + 1); return iso(m); })();
 
     function setDate(v, fromPicker) {
       dateInput.value = v;
@@ -50,13 +49,58 @@
       datesBox.querySelectorAll('.fcr-date').forEach(function (el) {
         var on = el.dataset.date === v; el.setAttribute('aria-checked', on ? 'true' : 'false'); if (on) inStrip = true;
       });
-      if (fromPicker && !inStrip) { otherLabel.classList.add('is-set'); otherLabel.firstChild.nodeValue = niceDate(v) + ' '; }
-      else { otherLabel.classList.remove('is-set'); otherLabel.firstChild.nodeValue = 'Another date '; }
+      if (fromPicker && !inStrip) { otherLabel.classList.add('is-set'); otherLabel.textContent = niceDate(v); }
+      else { otherLabel.classList.remove('is-set'); otherLabel.textContent = 'Another date'; }
       if (inStrip) { var sel = datesBox.querySelector('[aria-checked="true"]'); if (sel && fromPicker) sel.scrollIntoView({ inline: 'center', block: 'nearest' }); }
       updateSlots(); clearErr('date_order');
     }
     datesBox.addEventListener('click', function (e) { var b = e.target.closest('.fcr-date'); if (b) setDate(b.dataset.date); });
-    picker.addEventListener('change', function () { if (picker.value && picker.value >= todayIso) setDate(picker.value, true); });
+
+    /* "Another date": calendar in the site's own style (no native picker) */
+    var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var view = new Date(today.getFullYear(), today.getMonth(), 1);
+    function renderCal() {
+      var y = view.getFullYear(), m = view.getMonth();
+      var first = new Date(y, m, 1), lead = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+      var minView = new Date(today.getFullYear(), today.getMonth(), 1), maxD = fromIso(maxIso), maxView = new Date(maxD.getFullYear(), maxD.getMonth(), 1);
+      var h = '<div class="fcr-cal-head"><button type="button" class="fcr-cal-nav" data-nav="-1" aria-label="Previous month"' + (view <= minView ? ' disabled' : '') + '>&#8249;</button>' +
+        '<span class="fcr-cal-title">' + MONTHS_LONG[m] + ' ' + y + '</span>' +
+        '<button type="button" class="fcr-cal-nav" data-nav="1" aria-label="Next month"' + (view >= maxView ? ' disabled' : '') + '>&#8250;</button></div>' +
+        '<div class="fcr-cal-grid" role="grid">';
+      ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(function (d) { h += '<span class="fcr-cal-dow">' + d + '</span>'; });
+      for (var i = 0; i < lead; i++) h += '<span></span>';
+      for (var d = 1; d <= days; d++) {
+        var v = y + '-' + pad(m + 1) + '-' + pad(d), off = v < todayIso || v > maxIso;
+        h += '<button type="button" class="fcr-cal-day' + (v === todayIso ? ' is-today' : '') + (v === dateInput.value ? ' is-sel' : '') + '" data-date="' + v + '"' +
+          (off ? ' disabled' : '') + ' aria-label="' + niceDate(v) + '"' + (v === dateInput.value ? ' aria-pressed="true"' : '') + '>' + d + '</button>';
+      }
+      cal.innerHTML = h + '</div><button type="button" class="fcr-cal-close">Close</button>';
+    }
+    function openCal() {
+      if (dateInput.value) { var s = fromIso(dateInput.value); view = new Date(s.getFullYear(), s.getMonth(), 1); }
+      renderCal(); cal.hidden = false; otherLabel.setAttribute('aria-expanded', 'true');
+      var f = cal.querySelector('.is-sel') || cal.querySelector('.fcr-cal-day:not(:disabled)'); if (f) f.focus({ preventScroll: true });
+      var r = cal.getBoundingClientRect(); if (r.bottom > window.innerHeight) window.scrollBy({ top: r.bottom - window.innerHeight + 16, behavior: 'smooth' });
+    }
+    function closeCal(back) { if (cal.hidden) return; cal.hidden = true; otherLabel.setAttribute('aria-expanded', 'false'); if (back) otherLabel.focus({ preventScroll: true }); }
+    otherLabel.addEventListener('click', function () { cal.hidden ? openCal() : closeCal(); });
+    cal.addEventListener('click', function (e) {
+      e.stopPropagation(); // the grid is re-rendered, so the outside-click check must not see this click
+      var n = e.target.closest('.fcr-cal-nav'), day = e.target.closest('.fcr-cal-day');
+      if (n && !n.disabled) { view.setMonth(view.getMonth() + +n.dataset.nav); renderCal(); var k = cal.querySelector('[data-nav="' + n.dataset.nav + '"]'); if (k && !k.disabled) k.focus(); }
+      else if (day && !day.disabled) { setDate(day.dataset.date, true); closeCal(true); }
+      else if (e.target.closest('.fcr-cal-close')) closeCal(true);
+    });
+    cal.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeCal(true); return; }
+      var day = e.target.closest('.fcr-cal-day'); if (!day) return;
+      var step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key]; if (!step) return;
+      e.preventDefault(); var t = fromIso(day.dataset.date); t.setDate(t.getDate() + step); var v = iso(t);
+      if (v < todayIso || v > maxIso) return;
+      if (t.getMonth() !== view.getMonth()) { view = new Date(t.getFullYear(), t.getMonth(), 1); renderCal(); }
+      var b = cal.querySelector('[data-date="' + v + '"]'); if (b) b.focus();
+    });
+    document.addEventListener('click', function (e) { if (!cal.hidden && !e.target.closest('.fcr-other')) closeCal(); });
 
     /* time slots: disable past ones for today */
     function updateSlots() {

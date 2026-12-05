@@ -174,7 +174,10 @@ def form_html():
       <span class="fcr-label" id="{k}-dl">Date</span>
       <input type="hidden" name="date_order" value="">
       <div class="fcr-dates" role="radiogroup" aria-labelledby="{k}-dl"></div>
-      <label class="fcr-other-date">Another date <input type="date" class="fcr-date-pick" aria-label="Choose another date"></label>
+      <div class="fcr-other">
+        <button type="button" class="fcr-other-date" aria-haspopup="dialog" aria-expanded="false">Another date</button>
+        <div class="fcr-cal" role="dialog" aria-label="Choose a date" hidden></div>
+      </div>
     </div>
     <div class="fcr-field" data-field="time_order">
       <span class="fcr-label">Time</span>
@@ -209,8 +212,8 @@ def convert_forms(html):
     """Contact Form 7 block -> new reservation form posting to /reservations/send.php."""
     html, n = re.subn(r'<div class="wpcf7 no-js".*?</form>\s*</div>', lambda m: form_html(), html, flags=re.S)
     if n:
-        html = html.replace('</body>', '<script src="/assets/fc/reserve.js?v=4" defer></script>\n</body>')
-        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/fc/reserve.css?v=4" media="all">\n</head>')
+        html = html.replace('</body>', '<script src="/assets/fc/reserve.js?v=5" defer></script>\n</body>')
+        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/fc/reserve.css?v=5" media="all">\n</head>')
     return html
 
 
