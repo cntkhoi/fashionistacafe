@@ -137,24 +137,20 @@ def polish(html):
     return html
 
 
+FORM_HTML = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reserve_form.html')
+ASSET_V = '2'  # bump when reserve.css / reserve.js change
+
+
 def convert_forms(html):
-    """Contact Form 7 -> plain form posting to /reservations/send.php."""
-    def fix(m):
-        f = m.group(0)
-        f = re.sub(r'<form [^>]*class="wpcf7-form[^"]*"[^>]*>',
-                   '<form action="/reservations/send.php" method="post" class="wpcf7-form fc-reserve-form init" aria-label="Reservation form" novalidate="novalidate" data-status="init">', f)
-        f = re.sub(r'<fieldset class="hidden-fields-container">.*?</fieldset>',
-                   '<fieldset class="hidden-fields-container"><input type="hidden" name="fc_t" value=""><input type="hidden" name="fc_js" value=""></fieldset>', f, flags=re.S)
-        # captcha image row -> honeypot (hidden from people, bots fill it)
-        f = re.sub(r'<!-- Captcha -->\s*<div class="qodef-grid-item form-group">.*?</span>\s*</div>\s*</div>',
-                   '<div class="fc-hp" aria-hidden="true" style="position:absolute!important;left:-9999px!important;height:1px;overflow:hidden">'
-                   '<label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>', f, flags=re.S)
-        return f
-    html = re.sub(r'<form [^>]*wpcf7-form.*?</form>', fix, html, flags=re.S)
+    """Contact Form 7 (or an older copy of our form) -> our reservation form (tools/reserve_form.html),
+    which posts to /reservations/send.php. Field names stay the same as CF7's."""
+    form = open(FORM_HTML, encoding='utf-8').read().strip()
+    html = re.sub(r'<form [^>]*(?:wpcf7-form|fc-reserve-form)[^>]*>.*?</form>', lambda m: form, html, flags=re.S)
     if 'fc-reserve-form' in html:
-        html = html.replace('</body>', '<script src="/assets/fc/reserve.js?v=1" defer></script>\n</body>')
-        # keep CF7's look for messages: small local copy of its CSS
-        html = html.replace('</head>', '<link rel="stylesheet" href="/assets/fc/reserve.css?v=1" media="all">\n</head>')
+        html = re.sub(r'\s*<script src="/assets/fc/reserve\.js[^"]*" defer></script>', '', html)
+        html = re.sub(r'\s*<link rel="stylesheet" href="/assets/fc/reserve\.css[^"]*" media="all">', '', html)
+        html = html.replace('</body>', f'<script src="/assets/fc/reserve.js?v={ASSET_V}" defer></script>\n</body>', 1)
+        html = html.replace('</head>', f'<link rel="stylesheet" href="/assets/fc/reserve.css?v={ASSET_V}" media="all">\n</head>', 1)
     return html
 
 
