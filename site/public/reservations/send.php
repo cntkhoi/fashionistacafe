@@ -100,11 +100,17 @@ function smtp_send(array $c, array $to, string $subject, string $body, string $f
     return $ok;
 }
 
+/* some PHP builds on the host have no mbstring extension */
+function fc_substr(string $s, int $start, int $len): string {
+    if (function_exists('mb_substr')) return mb_substr($s, $start, $len, 'UTF-8');
+    return preg_match('/^.{0,' . (int)$len . '}/us', $s, $m) ? $m[0] : substr($s, 0, $len);
+}
+
 /* ---- validate ---- */
 function field(string $k, int $max = 400): string {
     $v = trim((string)($_POST[$k] ?? ''));
     $v = preg_replace('/[\r\n]+/', ' ', $v) ?? '';   // no header injection
-    return mb_substr($v, 0, $max);
+    return fc_substr($v, 0, $max);
 }
 $d = [
     'name'   => field('customer_name'),
@@ -113,7 +119,7 @@ $d = [
     'guests' => field('quantity_guest', 5),
     'date'   => field('date_order', 10),
     'time'   => field('time_order', 10),
-    'notes'  => mb_substr(trim((string)($_POST['ghi_chu'] ?? '')), 0, 2000),
+    'notes'  => fc_substr(trim((string)($_POST['ghi_chu'] ?? '')), 0, 2000),
     'page'   => field('page', 200),
 ];
 $errors = [];
