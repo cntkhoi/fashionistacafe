@@ -1,17 +1,13 @@
-# À la Carte menu updates (WordPress page 3816)
+# À la Carte menu updates
 
-`alc-2026-12-31.php` sets the page to the menu Khôi sent on 31/12/2026 (MỚI.pdf).
+Dishes are posts (post_type `restaurant-menu`, taxonomy `restaurant-menu-category`), shown on page 3816 by 7 Fidalgo menu-list widgets (one per category, sorted by date ASC). Price: meta `qodef_restaurant_menu_item_price`; Vietnamese line: `qodef_restaurant_menu_item_description`.
 
-On the server, in /home/jkepedul/fashionistacafe.com:
+`alc-2026-12-31.php` = menu Khôi sent 31/12/2026 (MỚI.pdf). On the server, copy it to ~/fc-maintenance/2026-12-31/alc-menu/ and in /home/jkepedul/fashionistacafe.com:
 
-    B=~/fc-maintenance/2026-12-31/alc-menu; mkdir -p $B
-    wp post meta get 3816 _elementor_data > $B/elementor_data.before.json
-    wp db export $B/db-before.sql
-    wp eval-file alc-2026-12-31.php              # dry run, prints the plan
-    FC_APPLY=1 wp eval-file alc-2026-12-31.php   # writes
+    B=~/fc-maintenance/2026-12-31/alc-menu
+    wp db export $B/db-before.sql                  # backup
+    wp eval-file $B/alc-2026-12-31.php             # dry run
+    FC_APPLY=1 wp eval-file $B/alc-2026-12-31.php  # apply (writes alc-2026-12-31.undo.json)
     wp litespeed-purge all
 
-Undo (puts the old menu back exactly):
-
-    wp eval 'update_metadata("post",3816,"_elementor_data",wp_slash(file_get_contents(getenv("HOME")."/fc-maintenance/2026-12-31/alc-menu/elementor_data.before.json"))); delete_post_meta(3816,"_elementor_element_cache"); \Elementor\Plugin::$instance->files_manager->clear_cache();'
-    wp litespeed-purge all
+Undo: `FC_UNDO=1 wp eval-file $B/alc-2026-12-31.php && wp litespeed-purge all` (restores old titles, prices, VI lines, republishes removed dishes, drafts the 3 new ones). Full fallback: db-before.sql.
