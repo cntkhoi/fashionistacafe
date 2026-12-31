@@ -127,5 +127,6 @@ if (!$apply) { echo "DRY RUN ok, nothing written (set FC_APPLY=1 to write)\n"; e
 $json = wp_json_encode($data);
 update_metadata('post', $post_id, '_elementor_data', wp_slash($json));
 if (class_exists('\Elementor\Plugin')) { \Elementor\Plugin::$instance->files_manager->clear_cache(); }
+delete_post_meta($post_id, "_elementor_element_cache");
 clean_post_cache($post_id);
 echo "WRITTEN. new length ".strlen($json)."\n";

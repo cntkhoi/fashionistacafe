@@ -13,5 +13,5 @@ On the server, in /home/jkepedul/fashionistacafe.com:
 
 Undo (puts the old menu back exactly):
 
-    wp eval 'update_metadata("post",3816,"_elementor_data",wp_slash(file_get_contents(getenv("HOME")."/fc-maintenance/2026-12-31/alc-menu/elementor_data.before.json"))); \Elementor\Plugin::$instance->files_manager->clear_cache();'
+    wp eval 'update_metadata("post",3816,"_elementor_data",wp_slash(file_get_contents(getenv("HOME")."/fc-maintenance/2026-12-31/alc-menu/elementor_data.before.json"))); delete_post_meta(3816,"_elementor_element_cache"); \Elementor\Plugin::$instance->files_manager->clear_cache();'
     wp litespeed-purge all
